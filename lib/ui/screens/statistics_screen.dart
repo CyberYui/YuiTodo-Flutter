@@ -307,6 +307,43 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Text(
+                        '子任务贡献图',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '颜色越深完成越多',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: theme.colorScheme.outline,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  ContributionHeatmap(
+                    data: stats.stepHeatmapData,
+                    baseColor: theme.colorScheme.primary,
+                    unitLabel: '子任务',
+                    weekStart: ref.watch(weekStartProvider),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -466,6 +503,45 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                   ContributionHeatmap(
                     data: stats.heatmapData,
                     baseColor: theme.colorScheme.primary,
+                    maxCellSize: 18,
+                    sideBySide: true,
+                    weekStart: ref.watch(weekStartProvider),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Text(
+                        '子任务贡献图',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '颜色越深完成越多',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: theme.colorScheme.outline,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  ContributionHeatmap(
+                    data: stats.stepHeatmapData,
+                    baseColor: theme.colorScheme.primary,
+                    unitLabel: '子任务',
                     maxCellSize: 18,
                     sideBySide: true,
                     weekStart: ref.watch(weekStartProvider),

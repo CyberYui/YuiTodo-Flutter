@@ -25,6 +25,11 @@ class TaskStatistics {
   final Map<String, int> colorDistribution;
   final int starredTasks;
 
+  /// Per-day count of completed subtasks. Kept separate from [heatmapData]
+  /// (which counts completed tasks) so the two can be shown side by side
+  /// without mixing their meaning.
+  final Map<DateTime, int> stepHeatmapData;
+
   TaskStatistics({
     required this.totalTasks,
     required this.completedTasks,
@@ -45,6 +50,7 @@ class TaskStatistics {
     this.appOpenCount = 0,
     this.colorDistribution = const {},
     this.starredTasks = 0,
+    this.stepHeatmapData = const {},
   });
 }
 
@@ -152,12 +158,16 @@ class StatisticsCalculator {
         }
       }
 
-      // Weekday distribution (based on start_date or start_time)
-      final taskDate = task.startDate ?? task.startTime;
-      if (taskDate != null) {
-        final dt = DateTime.fromMillisecondsSinceEpoch(taskDate);
-        weekdayDist[dt.weekday] = (weekdayDist[dt.weekday] ?? 0) + 1;
-        monthlyDist[dt.month] = (monthlyDist[dt.month] ?? 0) + 1;
+      // Weekday / month distribution of completions. Uses the same date
+      // source as the contribution heatmap so every chart agrees on
+      // "which day it was done" and only counts completed instances.
+      if (task.status == 'done') {
+        final taskDate = task.startDate ?? task.startTime;
+        if (taskDate != null) {
+          final dt = DateTime.fromMillisecondsSinceEpoch(taskDate);
+          weekdayDist[dt.weekday] = (weekdayDist[dt.weekday] ?? 0) + 1;
+          monthlyDist[dt.month] = (monthlyDist[dt.month] ?? 0) + 1;
+        }
       }
 
       // Color distribution
@@ -179,6 +189,9 @@ class StatisticsCalculator {
 
     // Calculate heatmap data (last 365 days) - GitHub style
     final heatmapData = _calculateHeatmap(tasks, 365);
+
+    // Subtask completions per day, reported separately from task completions.
+    final stepHeatmapData = _calculateStepHeatmap(tasks);
 
     // Calculate streaks
     final streaks = _calculateStreaks(tasks);
@@ -203,6 +216,7 @@ class StatisticsCalculator {
       appOpenCount: appOpenCount,
       colorDistribution: colorDist,
       starredTasks: starredIds.length,
+      stepHeatmapData: stepHeatmapData,
     );
   }
 
@@ -282,28 +296,40 @@ class StatisticsCalculator {
 
   static Map<DateTime, int> _calculateHeatmap(List<Task> tasks, int days) {
     final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final windowStart = today.subtract(Duration(days: days - 1));
     final result = <DateTime, int>{};
 
-    for (int i = days - 1; i >= 0; i--) {
-      final date = now.subtract(Duration(days: i));
+    for (final task in tasks) {
+      if (task.status != 'done') continue;
+      // Virtual occurrences carry the occurrence day in startDate/startTime.
+      // updatedAt is the template's last edit time, which would misplace the
+      // dot on the day the template was edited rather than the day it was done.
+      final dateMs = task.startDate ?? task.startTime;
+      if (dateMs == null) continue;
+      final date = DateTime.fromMillisecondsSinceEpoch(dateMs);
       final dayStart = DateTime(date.year, date.month, date.day);
-      final dayEnd = dayStart.add(const Duration(days: 1));
-
-      int count = 0;
-      for (final task in tasks) {
-        if (task.status == 'done') {
-          final taskDate = DateTime.fromMillisecondsSinceEpoch(task.updatedAt);
-          if (!taskDate.isBefore(dayStart) && taskDate.isBefore(dayEnd)) {
-            count++;
-          }
-        }
-      }
-
-      if (count > 0) {
-        result[dayStart] = count;
-      }
+      if (dayStart.isBefore(windowStart)) continue;
+      result[dayStart] = (result[dayStart] ?? 0) + 1;
     }
 
+    return result;
+  }
+
+  /// Per-day count of completed subtasks. Reported separately from
+  /// [_calculateHeatmap] so task and subtask completions never mix.
+  static Map<DateTime, int> _calculateStepHeatmap(List<Task> tasks) {
+    final result = <DateTime, int>{};
+    for (final task in tasks) {
+      final completedSteps =
+          task.steps.where((s) => s.status == 'completed').length;
+      if (completedSteps == 0) continue;
+      final dateMs = task.startDate ?? task.startTime;
+      if (dateMs == null) continue;
+      final date = DateTime.fromMillisecondsSinceEpoch(dateMs);
+      final dayStart = DateTime(date.year, date.month, date.day);
+      result[dayStart] = (result[dayStart] ?? 0) + completedSteps;
+    }
     return result;
   }
 
@@ -311,11 +337,14 @@ class StatisticsCalculator {
   static (int, int) _calculateStreaks(List<Task> tasks) {
     if (tasks.isEmpty) return (0, 0);
 
-    // Get all completion dates
+    // Get all completion dates. Uses the occurrence day (startDate/startTime)
+    // so recurring tasks count each day they were actually completed.
     final completionDates = <DateTime>{};
     for (final task in tasks) {
       if (task.status == 'done') {
-        final date = DateTime.fromMillisecondsSinceEpoch(task.updatedAt);
+        final dateMs = task.startDate ?? task.startTime;
+        if (dateMs == null) continue;
+        final date = DateTime.fromMillisecondsSinceEpoch(dateMs);
         completionDates.add(DateTime(date.year, date.month, date.day));
       }
     }

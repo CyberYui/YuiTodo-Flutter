@@ -165,6 +165,9 @@ class ContributionHeatmap extends StatelessWidget {
   /// 每周起始日：0 = 周一，1 = 周日。
   final int weekStart;
 
+  /// 汇总数字的单位文案，例如「任务」或「子任务」。
+  final String unitLabel;
+
   const ContributionHeatmap({
     super.key,
     required this.data,
@@ -172,6 +175,7 @@ class ContributionHeatmap extends StatelessWidget {
     this.maxCellSize,
     this.sideBySide = false,
     this.weekStart = 0,
+    this.unitLabel = '任务',
   });
 
   @override
@@ -270,14 +274,14 @@ class ContributionHeatmap extends StatelessWidget {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', '任务')),
+                    Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', unitLabel)),
                     Expanded(child: _buildSummaryItem(context, '活跃天数', '$monthActiveDays', '天')),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', '任务')),
+                    Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', unitLabel)),
                     Expanded(child: _buildSummaryItem(context, '年度活跃', '$yearActiveDays', '天')),
                   ],
                 ),
@@ -300,9 +304,9 @@ class ContributionHeatmap extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', '任务')),
+            Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', unitLabel)),
             Expanded(child: _buildSummaryItem(context, '活跃天数', '$monthActiveDays', '天')),
-            Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', '任务')),
+            Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', unitLabel)),
             Expanded(child: _buildSummaryItem(context, '年度活跃', '$yearActiveDays', '天')),
           ],
         ),
