@@ -9,7 +9,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Version](https://img.shields.io/badge/Version-4.9.4-02569B?logo=flutter&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-![Build](https://img.shields.io/badge/Build-Passing-brightgreen)
+[![CI](https://github.com/CyberYui/YuiTodo-Flutter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CyberYui/YuiTodo-Flutter/actions/workflows/ci.yml)
 
 **一款使用 Flutter 开发、纯本地、无账号的任务管理应用**
 
