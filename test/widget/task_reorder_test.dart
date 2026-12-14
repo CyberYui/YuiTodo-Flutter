@@ -5,12 +5,8 @@ import 'package:yuitodo/models/task.dart';
 import 'package:yuitodo/ui/widgets/task_card.dart';
 
 void main() {
-  Task task(int id, String title) => Task(
-        id: id,
-        title: title,
-        createdAt: 0,
-        updatedAt: 0,
-      );
+  Task task(int id, String title) =>
+      Task(id: id, title: title, createdAt: 0, updatedAt: 0);
 
   testWidgets('long-pressing the drag handle starts a reorder', (tester) async {
     final tasks = [task(1, '任务 A'), task(2, '任务 B')];
@@ -52,8 +48,9 @@ void main() {
     expect(reordered, isTrue);
   });
 
-  testWidgets('handle long-press shows the sort-disabled hint when disabled',
-      (tester) async {
+  testWidgets('handle long-press shows the sort-disabled hint when disabled', (
+    tester,
+  ) async {
     var hint = false;
 
     await tester.pumpWidget(

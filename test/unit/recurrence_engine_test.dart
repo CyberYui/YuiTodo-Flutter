@@ -84,10 +84,7 @@ void main() {
         interval: 2,
         daysOfWeek: [1],
       );
-      expect(days, [
-        DateTime(2026, 1, 5),
-        DateTime(2026, 1, 19),
-      ]);
+      expect(days, [DateTime(2026, 1, 5), DateTime(2026, 1, 19)]);
     });
 
     test('monthly on day, clamping short months', () {

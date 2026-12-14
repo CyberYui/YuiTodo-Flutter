@@ -256,7 +256,9 @@ class _TagManagementScreenState extends ConsumerState<TagManagementScreen> {
                           width: 36,
                           height: 36,
                           decoration: BoxDecoration(
-                            color: Color(int.parse(c.replaceFirst('#', '0xFF'))),
+                            color: Color(
+                              int.parse(c.replaceFirst('#', '0xFF')),
+                            ),
                             shape: BoxShape.circle,
                             border: isSelected
                                 ? Border.all(color: Colors.white, width: 3)
@@ -286,9 +288,9 @@ class _TagManagementScreenState extends ConsumerState<TagManagementScreen> {
                     ),
                     TextButton(
                       onPressed: () async {
-                        await ref.read(tagListProvider.notifier).updateTag(
-                          tag.copyWith(color: newColor),
-                        );
+                        await ref
+                            .read(tagListProvider.notifier)
+                            .updateTag(tag.copyWith(color: newColor));
                         if (context.mounted) Navigator.pop(context);
                       },
                       child: const Text('保存'),
@@ -408,10 +410,11 @@ class _TagManagementScreenState extends ConsumerState<TagManagementScreen> {
             ),
             TextButton(
               onPressed: () async {
-                final hex = '#${currentColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
-                await ref.read(tagListProvider.notifier).updateTag(
-                  tag.copyWith(color: hex),
-                );
+                final hex =
+                    '#${currentColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
+                await ref
+                    .read(tagListProvider.notifier)
+                    .updateTag(tag.copyWith(color: hex));
                 if (context.mounted) Navigator.pop(context);
               },
               child: const Text('确定'),
@@ -521,8 +524,9 @@ class _TagManagementScreenState extends ConsumerState<TagManagementScreen> {
                         ),
                         IconButton(
                           icon: const Icon(Icons.delete),
-                          onPressed: () =>
-                              ref.read(tagListProvider.notifier).deleteTag(tag.id!),
+                          onPressed: () => ref
+                              .read(tagListProvider.notifier)
+                              .deleteTag(tag.id!),
                         ),
                       ],
                     ),

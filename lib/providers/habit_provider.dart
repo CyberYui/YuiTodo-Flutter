@@ -93,14 +93,16 @@ final habitProvider = FutureProvider<List<HabitData>>((ref) async {
       days.add(HabitDay(d, stateByDay[ymdKey(d)] ?? 'pending'));
     }
 
-    result.add(HabitData(
-      task: habit,
-      todayDone: todayDone,
-      streak: streak,
-      totalDays: totalDays,
-      weekDone: weekDone,
-      days: days,
-    ));
+    result.add(
+      HabitData(
+        task: habit,
+        todayDone: todayDone,
+        streak: streak,
+        totalDays: totalDays,
+        weekDone: weekDone,
+        days: days,
+      ),
+    );
   }
   return result;
 });

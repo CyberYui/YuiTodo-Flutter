@@ -12,9 +12,10 @@ final taskDateQueryEngineProvider = Provider<TaskDateQueryEngine>((ref) {
 /// plus all non-recurring tasks).
 final occurrenceListProvider =
     StateNotifierProvider<OccurrenceNotifier, AsyncValue<List<TaskOccurrence>>>(
-        (ref) {
-  return OccurrenceNotifier(ref.watch(taskDateQueryEngineProvider));
-});
+      (ref) {
+        return OccurrenceNotifier(ref.watch(taskDateQueryEngineProvider));
+      },
+    );
 
 class OccurrenceNotifier
     extends StateNotifier<AsyncValue<List<TaskOccurrence>>> {
@@ -110,9 +111,7 @@ List<TaskOccurrence> applyOccurrenceState(
           state: state,
           task: occ.isRecurring
               ? occ.task
-              : occ.task.copyWith(
-                  status: state == 'done' ? 'done' : 'pending',
-                ),
+              : occ.task.copyWith(status: state == 'done' ? 'done' : 'pending'),
         )
       else
         occ,

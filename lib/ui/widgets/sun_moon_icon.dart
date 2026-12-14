@@ -125,15 +125,10 @@ class _SunMoonPainter extends CustomPainter {
     // (full sun disc); at t=1 it cuts the upper-right into a crescent.
     final body = Path()
       ..addOval(Rect.fromCircle(center: center, radius: bodyRadius));
-    final biteCenter = center +
-        Offset(
-          unit * (0.95 - 0.72 * t),
-          -unit * (0.10 + 0.10 * t),
-        );
+    final biteCenter =
+        center + Offset(unit * (0.95 - 0.72 * t), -unit * (0.10 + 0.10 * t));
     final bite = Path()
-      ..addOval(
-        Rect.fromCircle(center: biteCenter, radius: bodyRadius * 0.92),
-      );
+      ..addOval(Rect.fromCircle(center: biteCenter, radius: bodyRadius * 0.92));
     final moon = Path.combine(PathOperation.difference, body, bite);
     canvas.drawPath(moon, paint);
   }

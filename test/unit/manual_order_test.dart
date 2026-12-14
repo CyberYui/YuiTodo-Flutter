@@ -4,17 +4,15 @@ import 'package:yuitodo/models/task.dart';
 import 'package:yuitodo/models/task_occurrence.dart';
 
 Task _task(int id, int sortOrder) => Task(
-      id: id,
-      title: '任务 $id',
-      sortOrder: sortOrder,
-      createdAt: 0,
-      updatedAt: 0,
-    );
+  id: id,
+  title: '任务 $id',
+  sortOrder: sortOrder,
+  createdAt: 0,
+  updatedAt: 0,
+);
 
-TaskOccurrence _occurrence(int id, int sortOrder, int day) => TaskOccurrence(
-      task: _task(id, sortOrder),
-      day: DateTime(2026, 10, day),
-    );
+TaskOccurrence _occurrence(int id, int sortOrder, int day) =>
+    TaskOccurrence(task: _task(id, sortOrder), day: DateTime(2026, 10, day));
 
 void main() {
   group('sortForManualOrder', () {

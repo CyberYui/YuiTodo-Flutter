@@ -18,19 +18,17 @@ class SampleData {
     );
     if (flags.isNotEmpty) return;
 
-    final count = Sqflite.firstIntValue(
-          await db.rawQuery('SELECT COUNT(*) FROM task'),
-        ) ??
+    final count =
+        Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM task')) ??
         0;
     if (count == 0) {
       await _seed(db);
     }
 
-    await db.insert(
-      'app_setting',
-      {'key': 'sample_seeded', 'value': '1'},
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('app_setting', {
+      'key': 'sample_seeded',
+      'value': '1',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   static Future<void> _seed(Database db) async {
@@ -38,11 +36,8 @@ class SampleData {
     final today = DateTime(now.year, now.month, now.day);
     final nowMs = now.millisecondsSinceEpoch;
 
-    Future<int> tag(String name, String color) => db.insert('tag', {
-          'name': name,
-          'color': color,
-          'created_at': nowMs,
-        });
+    Future<int> tag(String name, String color) =>
+        db.insert('tag', {'name': name, 'color': color, 'created_at': nowMs});
 
     final life = await tag('生活', '#22C55E');
     final work = await tag('工作', '#3B82F6');
@@ -95,8 +90,12 @@ class SampleData {
       return id;
     }
 
-    Future<int> step(int taskId, String title, int order,
-        {String status = 'pending'}) {
+    Future<int> step(
+      int taskId,
+      String title,
+      int order, {
+      String status = 'pending',
+    }) {
       return db.insert('task_step', {
         'task_id': taskId,
         'title': title,
@@ -124,19 +123,15 @@ class SampleData {
     }
 
     Future<void> occurrence(int taskId, DateTime day, String state) {
-      return db.insert(
-        'task_occurrence',
-        {
-          'task_id': taskId,
-          'occurrence_day': ymdKey(day),
-          'state': state,
-          'completed_at': state == 'done'
-              ? day.add(const Duration(hours: 9)).millisecondsSinceEpoch
-              : null,
-          'created_at': nowMs,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      return db.insert('task_occurrence', {
+        'task_id': taskId,
+        'occurrence_day': ymdKey(day),
+        'state': state,
+        'completed_at': state == 'done'
+            ? day.add(const Duration(hours: 9)).millisecondsSinceEpoch
+            : null,
+        'created_at': nowMs,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
 
     Future<void> stepOccurrence(
@@ -145,23 +140,20 @@ class SampleData {
       DateTime day,
       String status,
     ) {
-      return db.insert(
-        'task_step_occurrence',
-        {
-          'step_id': stepId,
-          'task_id': taskId,
-          'occurrence_day': ymdKey(day),
-          'status': status,
-          'updated_at': nowMs,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      return db.insert('task_step_occurrence', {
+        'step_id': stepId,
+        'task_id': taskId,
+        'occurrence_day': ymdKey(day),
+        'status': status,
+        'updated_at': nowMs,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
 
     // 1) In-app manual —— 每日重复，用来演示「跳过」等循环任务操作。
     final welcome = await task(
       title: '👋 欢迎使用 YuiTodo',
-      note: '这是一条示例任务，也是使用说明：\n'
+      note:
+          '这是一条示例任务，也是使用说明：\n'
           '• 左滑任务 → 完成 / 星标；右滑任务 → 星标 / 跳过 / 专注 / 改期 / 删除\n'
           '• 长按任务 → 多选；点击左侧圆圈 → 快速完成\n'
           '• 顶部「=」展开筛选与标签\n'
@@ -222,8 +214,9 @@ class SampleData {
       icon: 'coffee',
       date: today.add(const Duration(days: 2)),
       sort: 3,
-      reminderTime:
-          today.add(const Duration(days: 2, hours: 9)).millisecondsSinceEpoch,
+      reminderTime: today
+          .add(const Duration(days: 2, hours: 9))
+          .millisecondsSinceEpoch,
       reminderSound: 'chime',
       tags: [life],
     );
@@ -304,11 +297,7 @@ class SampleData {
     await rule(reading);
     for (var i = 1; i <= 12; i++) {
       final day = today.subtract(Duration(days: i));
-      await occurrence(
-        reading,
-        day,
-        i <= 6 || i == 9 ? 'done' : 'skipped',
-      );
+      await occurrence(reading, day, i <= 6 || i == 9 ? 'done' : 'skipped');
     }
 
     // 7) Focus session records —— 演示「专注」页面的历史记录。
@@ -321,8 +310,9 @@ class SampleData {
         'mode': FocusMode.timer,
         'status': FocusStatus.onTime,
         'start_time': start.millisecondsSinceEpoch,
-        'end_time':
-            start.add(Duration(seconds: duration)).millisecondsSinceEpoch,
+        'end_time': start
+            .add(Duration(seconds: duration))
+            .millisecondsSinceEpoch,
         'target_duration': duration,
         'actual_duration': duration,
         'pause_count': 0,

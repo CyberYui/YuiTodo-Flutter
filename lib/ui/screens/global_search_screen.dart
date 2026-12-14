@@ -60,8 +60,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
 
   Future<void> _runSearch(String query) async {
     if (query.isEmpty) return;
-    final results =
-        await ref.read(taskRepositoryProvider).searchTasks(query);
+    final results = await ref.read(taskRepositoryProvider).searchTasks(query);
     if (!mounted || query != _query) return;
     setState(() {
       _results = results;
@@ -75,9 +74,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
     if (!mounted) return;
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => TaskEditorScreen(task: full ?? task),
-      ),
+      MaterialPageRoute(builder: (_) => TaskEditorScreen(task: full ?? task)),
     );
     if (!mounted) return;
     await _runSearch(_query);
@@ -172,11 +169,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
         done ? Icons.check_circle : Icons.radio_button_unchecked,
         color: done ? color : theme.colorScheme.outline,
       ),
-      title: Text(
-        task.title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      title: Text(task.title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
         note.isEmpty ? dateLabel : '$dateLabel · $note',
         maxLines: 2,

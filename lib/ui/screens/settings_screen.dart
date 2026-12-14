@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
 import '../../core/theme/theme_schemes.dart';
 import '../../core/theme/theme_state.dart';
 import '../../core/theme/font_pairs.dart';
@@ -45,7 +46,7 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           // Theme section
           _SectionHeader(title: '外观'),
-          
+
           // Theme mode
           ListTile(
             leading: SunMoonIcon(
@@ -58,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _showThemeModePicker(context, ref),
           ),
-          
+
           // Light theme
           ListTile(
             title: const Text('浅色主题'),
@@ -66,7 +67,7 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _showLightThemePicker(context, ref),
           ),
-          
+
           // Dark theme
           ListTile(
             title: const Text('深色主题'),
@@ -74,42 +75,53 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _showDarkThemePicker(context, ref),
           ),
-          
+
           // Auto switch by time
           SwitchListTile(
             title: const Text('定时自动切换'),
-            subtitle: Text(themeState.autoSwitchByTime 
-                ? '已开启: ${_formatTime(themeState.darkStartTime)} - ${_formatTime(themeState.darkEndTime)}'
-                : '关闭'),
+            subtitle: Text(
+              themeState.autoSwitchByTime
+                  ? '已开启: ${_formatTime(themeState.darkStartTime)} - ${_formatTime(themeState.darkEndTime)}'
+                  : '关闭',
+            ),
             value: themeState.autoSwitchByTime,
             onChanged: (value) {
               ref.read(themeStateProvider.notifier).setAutoSwitchByTime(value);
             },
           ),
-          
+
           // Time pickers (only show when auto switch is enabled)
           if (themeState.autoSwitchByTime) ...[
             ListTile(
               title: const Text('深色模式开始时间'),
-              subtitle: Text(_formatTime(themeState.darkStartTime ?? const TimeOfDay(hour: 18, minute: 0))),
+              subtitle: Text(
+                _formatTime(
+                  themeState.darkStartTime ??
+                      const TimeOfDay(hour: 18, minute: 0),
+                ),
+              ),
               trailing: const Icon(Icons.access_time),
               onTap: () => _showTimePicker(context, ref, isStartTime: true),
             ),
             ListTile(
               title: const Text('深色模式结束时间'),
-              subtitle: Text(_formatTime(themeState.darkEndTime ?? const TimeOfDay(hour: 8, minute: 0))),
+              subtitle: Text(
+                _formatTime(
+                  themeState.darkEndTime ?? const TimeOfDay(hour: 8, minute: 0),
+                ),
+              ),
               trailing: const Icon(Icons.access_time),
               onTap: () => _showTimePicker(context, ref, isStartTime: false),
             ),
           ],
-          
+
           // Font
           // 字体选择入口：点击打开字体选择器弹窗
           ListTile(
             title: const Text('字体'),
-            subtitle: Text(AppFontPairs.getPair(fontIndex).name),  // 显示当前选中的字体名称
+            subtitle: Text(AppFontPairs.getPair(fontIndex).name), // 显示当前选中的字体名称
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showFontPicker(context, ref),  // 打开字体选择器
+            onTap: () => _showFontPicker(context, ref), // 打开字体选择器
           ),
 
           // 开源字体许可（两个版本都保留）
@@ -123,7 +135,7 @@ class SettingsScreen extends ConsumerWidget {
               MaterialPageRoute(builder: (_) => const FontLicensesScreen()),
             ),
           ),
-          
+
           const Divider(),
 
           // Notifications & background
@@ -208,14 +220,17 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.healing_outlined),
             onTap: () => _repairOrphanedData(context, ref),
           ),
-          
+
           const Divider(),
 
           // About section
           _SectionHeader(title: '关于'),
           _VersionTile(),
           ListTile(
-            title: Text('数据存储', style: TextStyle(color: theme.colorScheme.outline)),
+            title: Text(
+              '数据存储',
+              style: TextStyle(color: theme.colorScheme.outline),
+            ),
             subtitle: const Text('纯本地 SQLite，无网络请求'),
           ),
         ],
@@ -248,7 +263,10 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('主题模式', style: Theme.of(context).textTheme.titleLarge),
+              child: Text(
+                '主题模式',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ),
             ListTile(
               title: const Text('浅色模式'),
@@ -298,7 +316,10 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text('选择浅色主题', style: Theme.of(context).textTheme.titleLarge),
+                child: Text(
+                  '选择浅色主题',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
               Expanded(
                 child: ListView.builder(
@@ -307,11 +328,14 @@ class SettingsScreen extends ConsumerWidget {
                     final scheme = schemes[index];
                     return ListTile(
                       title: Text(themeSchemes[scheme]?.name ?? ''),
-                      trailing: ref.read(themeStateProvider).lightScheme == scheme
+                      trailing:
+                          ref.read(themeStateProvider).lightScheme == scheme
                           ? const Icon(Icons.check)
                           : null,
                       onTap: () {
-                        ref.read(themeStateProvider.notifier).setLightScheme(scheme);
+                        ref
+                            .read(themeStateProvider.notifier)
+                            .setLightScheme(scheme);
                         Navigator.pop(context);
                       },
                     );
@@ -337,7 +361,10 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text('选择深色主题', style: Theme.of(context).textTheme.titleLarge),
+                child: Text(
+                  '选择深色主题',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
               Expanded(
                 child: ListView.builder(
@@ -346,11 +373,14 @@ class SettingsScreen extends ConsumerWidget {
                     final scheme = schemes[index];
                     return ListTile(
                       title: Text(themeSchemes[scheme]?.name ?? ''),
-                      trailing: ref.read(themeStateProvider).darkScheme == scheme
+                      trailing:
+                          ref.read(themeStateProvider).darkScheme == scheme
                           ? const Icon(Icons.check)
                           : null,
                       onTap: () {
-                        ref.read(themeStateProvider.notifier).setDarkScheme(scheme);
+                        ref
+                            .read(themeStateProvider.notifier)
+                            .setDarkScheme(scheme);
                         Navigator.pop(context);
                       },
                     );
@@ -463,13 +493,18 @@ class SettingsScreen extends ConsumerWidget {
                 Expanded(
                   child: ListView.builder(
                     controller: scrollController,
-                    itemCount: AppFontPairs.pairs.length,  // 字体配对总数
+                    itemCount: AppFontPairs.pairs.length, // 字体配对总数
                     itemBuilder: (context, index) {
-                      final font = AppFontPairs.pairs[index];  // 当前字体配对
-                      final currentIndex = ref.watch(fontIndexProvider);  // 当前选中的字体索引
+                      final font = AppFontPairs.pairs[index]; // 当前字体配对
+                      final currentIndex = ref.watch(
+                        fontIndexProvider,
+                      ); // 当前选中的字体索引
                       return ListTile(
                         // 字体名称（使用对应字体显示预览）
-                        title: Text(font.name, style: TextStyle(fontFamily: font.chineseFontFamily)),
+                        title: Text(
+                          font.name,
+                          style: TextStyle(fontFamily: font.chineseFontFamily),
+                        ),
                         // 字体风格描述 + 中英数字预览
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -504,16 +539,22 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _showTimePicker(BuildContext context, WidgetRef ref, {required bool isStartTime}) async {
-    final currentTime = isStartTime 
-        ? ref.read(themeStateProvider).darkStartTime ?? const TimeOfDay(hour: 18, minute: 0)
-        : ref.read(themeStateProvider).darkEndTime ?? const TimeOfDay(hour: 8, minute: 0);
-    
+  Future<void> _showTimePicker(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool isStartTime,
+  }) async {
+    final currentTime = isStartTime
+        ? ref.read(themeStateProvider).darkStartTime ??
+              const TimeOfDay(hour: 18, minute: 0)
+        : ref.read(themeStateProvider).darkEndTime ??
+              const TimeOfDay(hour: 8, minute: 0);
+
     final time = await showTimePicker(
       context: context,
       initialTime: currentTime,
     );
-    
+
     if (time != null) {
       if (isStartTime) {
         ref.read(themeStateProvider.notifier).setDarkStart(time);
@@ -536,14 +577,12 @@ class SettingsScreen extends ConsumerWidget {
         bytes: Uint8List.fromList(utf8.encode(json)),
       );
       if (!context.mounted || path == null) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('已导出：$name')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('已导出：$name')));
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('导出失败：$e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('导出失败：$e')));
     }
   }
 
@@ -559,9 +598,8 @@ class SettingsScreen extends ConsumerWidget {
       final bytes = result.files.single.bytes;
       if (bytes == null) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('无法读取所选文件')),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('无法读取所选文件')));
         }
         return;
       }
@@ -570,9 +608,9 @@ class SettingsScreen extends ConsumerWidget {
       final service = ref.read(backupServiceProvider);
       if (!service.isValidBackup(text)) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('不是有效的 YuiTodo 备份文件')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('不是有效的 YuiTodo 备份文件')));
         }
         return;
       }
@@ -582,9 +620,7 @@ class SettingsScreen extends ConsumerWidget {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('导入数据'),
-          content: const Text(
-            '导入会覆盖当前所有任务、标签、提醒与历史记录。建议先导出备份。\n\n确定继续吗？',
-          ),
+          content: const Text('导入会覆盖当前所有任务、标签、提醒与历史记录。建议先导出备份。\n\n确定继续吗？'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -607,29 +643,23 @@ class SettingsScreen extends ConsumerWidget {
       ref.invalidate(habitProvider);
       await _rescheduleNotifications(ref);
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('已导入 $count 个任务')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('已导入 $count 个任务')));
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('导入失败：$e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('导入失败：$e')));
     }
   }
 
-  Future<void> _repairOrphanedData(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  Future<void> _repairOrphanedData(BuildContext context, WidgetRef ref) async {
     try {
       final repo = ref.read(taskRepositoryProvider);
       final ids = await repo.findOrphanedTaskIds();
       if (!context.mounted) return;
       if (ids.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('没有发现孤立数据')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('没有发现孤立数据')));
         return;
       }
 
@@ -640,7 +670,7 @@ class SettingsScreen extends ConsumerWidget {
       final tagNames = tags.map((tag) => tag.name).join('、');
       final dailyCheckin =
           steps.any((step) => step.title.contains('小米签到')) &&
-              steps.any((step) => step.title.contains('国家电网'));
+          steps.any((step) => step.title.contains('国家电网'));
 
       if (!context.mounted) return;
       final confirmed = await showDialog<bool>(
@@ -680,14 +710,12 @@ class SettingsScreen extends ConsumerWidget {
       await ref.read(recycleBinProvider.notifier).loadDeletedTasks();
       ref.invalidate(habitProvider);
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('已恢复任务 #$id，请在首页确认')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('已恢复任务 #$id，请在首页确认')));
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('恢复失败：$e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('恢复失败：$e')));
     }
   }
 
@@ -728,10 +756,7 @@ class _VersionTileState extends ConsumerState<_VersionTile> {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      title: const Text('版本'),
-      subtitle: Text(_version),
-    );
+    return ListTile(title: const Text('版本'), subtitle: Text(_version));
   }
 }
 

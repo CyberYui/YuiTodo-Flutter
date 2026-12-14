@@ -84,7 +84,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
           final todayProgress = StatisticsCalculator.getTodayProgress(tasks);
           final todayCreated = (tasksAsync.valueOrNull ?? []).where((t) {
             final d = DateTime.fromMillisecondsSinceEpoch(t.createdAt);
-            return d.year == now.year && d.month == now.month && d.day == now.day;
+            return d.year == now.year &&
+                d.month == now.month &&
+                d.day == now.day;
           }).length;
           final tagCount = tagsAsync.value?.length ?? 0;
 
@@ -136,12 +138,12 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     final (text, icon) = progress >= 0.9
         ? ('太棒了，今天几乎全部完成！', Icons.emoji_events)
         : progress >= 0.7
-            ? ('进展不错，继续保持！', Icons.trending_up)
-            : progress >= 0.4
-                ? ('稳步推进中，加油。', Icons.directions_walk)
-                : progress > 0
-                    ? ('开始行动就是胜利。', Icons.play_arrow)
-                    : ('今天还没有完成任务，从一件小事开始吧。', Icons.lightbulb_outline);
+        ? ('进展不错，继续保持！', Icons.trending_up)
+        : progress >= 0.4
+        ? ('稳步推进中，加油。', Icons.directions_walk)
+        : progress > 0
+        ? ('开始行动就是胜利。', Icons.play_arrow)
+        : ('今天还没有完成任务，从一件小事开始吧。', Icons.lightbulb_outline);
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -165,7 +167,13 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     );
   }
 
-  Widget _buildPortraitLayout(ThemeData theme, TaskStatistics stats, double todayProgress, int todayCreated, int tagCount) {
+  Widget _buildPortraitLayout(
+    ThemeData theme,
+    TaskStatistics stats,
+    double todayProgress,
+    int todayCreated,
+    int tagCount,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -257,10 +265,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                 children: [
                   const Text(
                     '星期分布',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 12),
                   WeekdayDistributionChart(
@@ -349,7 +354,13 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     );
   }
 
-  Widget _buildLandscapeLayout(ThemeData theme, TaskStatistics stats, double todayProgress, int todayCreated, int tagCount) {
+  Widget _buildLandscapeLayout(
+    ThemeData theme,
+    TaskStatistics stats,
+    double todayProgress,
+    int todayCreated,
+    int tagCount,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -564,10 +575,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
           children: [
             const Text(
               '今日进度',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 12),
             Row(
@@ -588,7 +596,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                         '已完成',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                       ),
                     ],
@@ -600,7 +610,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                   child: CircularProgressIndicator(
                     value: todayProgress,
                     strokeWidth: 8,
-                    backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
+                    backgroundColor: theme.colorScheme.primary.withValues(
+                      alpha: 0.1,
+                    ),
                   ),
                 ),
               ],
@@ -670,10 +682,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                 children: [
                   const Text(
                     '完成率',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -725,7 +734,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                       '${stats.completedSteps}/${stats.totalSteps} 子任务已完成',
                       style: TextStyle(
                         fontSize: 12,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.6,
+                        ),
                       ),
                     ),
                   ],

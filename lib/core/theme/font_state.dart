@@ -4,10 +4,9 @@ import '../storage/app_prefs.dart';
 
 /// Index of the selected font pair. Persisted via [AppPrefs] so it survives
 /// an app restart.
-final fontIndexProvider =
-    StateNotifierProvider<FontIndexNotifier, int>((ref) {
-      return FontIndexNotifier(ref.watch(appPrefsProvider));
-    });
+final fontIndexProvider = StateNotifierProvider<FontIndexNotifier, int>((ref) {
+  return FontIndexNotifier(ref.watch(appPrefsProvider));
+});
 
 class FontIndexNotifier extends StateNotifier<int> {
   final AppPrefs _prefs;

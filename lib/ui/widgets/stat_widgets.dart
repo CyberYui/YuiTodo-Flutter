@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../statistics/statistics_calculator.dart';
 
 class StatCard extends StatelessWidget {
@@ -41,7 +42,8 @@ class StatCard extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 10,
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.6),
               ),
             ),
           ],
@@ -91,7 +93,8 @@ class CompactStatCard extends StatelessWidget {
                     label,
                     style: TextStyle(
                       fontSize: 10,
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                      color: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: 0.6),
                     ),
                   ),
                 ],
@@ -195,10 +198,7 @@ class ContributionHeatmap extends StatelessWidget {
     // Pad the first week with transparent placeholders.
     for (int i = 0; i < offset; i++) {
       currentWeek.add(
-        _HeatmapDay(
-          date: gridStart.add(Duration(days: i)),
-          count: -1,
-        ),
+        _HeatmapDay(date: gridStart.add(Duration(days: i)), count: -1),
       );
     }
 
@@ -274,15 +274,43 @@ class ContributionHeatmap extends StatelessWidget {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', unitLabel)),
-                    Expanded(child: _buildSummaryItem(context, '活跃天数', '$monthActiveDays', '天')),
+                    Expanded(
+                      child: _buildSummaryItem(
+                        context,
+                        '本月完成',
+                        '$monthTotal',
+                        unitLabel,
+                      ),
+                    ),
+                    Expanded(
+                      child: _buildSummaryItem(
+                        context,
+                        '活跃天数',
+                        '$monthActiveDays',
+                        '天',
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', unitLabel)),
-                    Expanded(child: _buildSummaryItem(context, '年度活跃', '$yearActiveDays', '天')),
+                    Expanded(
+                      child: _buildSummaryItem(
+                        context,
+                        '年度完成',
+                        '$yearTotal',
+                        unitLabel,
+                      ),
+                    ),
+                    Expanded(
+                      child: _buildSummaryItem(
+                        context,
+                        '年度活跃',
+                        '$yearActiveDays',
+                        '天',
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -304,10 +332,33 @@ class ContributionHeatmap extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: _buildSummaryItem(context, '本月完成', '$monthTotal', unitLabel)),
-            Expanded(child: _buildSummaryItem(context, '活跃天数', '$monthActiveDays', '天')),
-            Expanded(child: _buildSummaryItem(context, '年度完成', '$yearTotal', unitLabel)),
-            Expanded(child: _buildSummaryItem(context, '年度活跃', '$yearActiveDays', '天')),
+            Expanded(
+              child: _buildSummaryItem(
+                context,
+                '本月完成',
+                '$monthTotal',
+                unitLabel,
+              ),
+            ),
+            Expanded(
+              child: _buildSummaryItem(
+                context,
+                '活跃天数',
+                '$monthActiveDays',
+                '天',
+              ),
+            ),
+            Expanded(
+              child: _buildSummaryItem(
+                context,
+                '年度完成',
+                '$yearTotal',
+                unitLabel,
+              ),
+            ),
+            Expanded(
+              child: _buildSummaryItem(context, '年度活跃', '$yearActiveDays', '天'),
+            ),
           ],
         ),
       ],
@@ -320,7 +371,11 @@ class ContributionHeatmap extends StatelessWidget {
   /// - 指定 [maxCellSize]：格子边长不超过该值，网格整体宽度固定（横屏，配合 sideBySide 使用）。
   ///   注意：此时不能再用 LayoutBuilder 取宽度——因为在 Row 中作为非弹性子组件，
   ///   LayoutBuilder 会拿到无限宽度约束，算不出正确尺寸。
-  Widget _buildGrid(BuildContext context, List<List<_HeatmapDay>> weeks, int maxCount) {
+  Widget _buildGrid(
+    BuildContext context,
+    List<List<_HeatmapDay>> weeks,
+    int maxCount,
+  ) {
     if (maxCellSize != null) {
       // 固定格子大小（横屏）
       return _gridWithCellSize(maxCellSize!, weeks, maxCount);
@@ -336,7 +391,11 @@ class ContributionHeatmap extends StatelessWidget {
   }
 
   /// 按给定格子边长渲染整个网格。
-  Widget _gridWithCellSize(double cell, List<List<_HeatmapDay>> weeks, int maxCount) {
+  Widget _gridWithCellSize(
+    double cell,
+    List<List<_HeatmapDay>> weeks,
+    int maxCount,
+  ) {
     final totalWidth = cell * 7 + 6 * 2;
     return SizedBox(
       width: totalWidth,
@@ -350,8 +409,9 @@ class ContributionHeatmap extends StatelessWidget {
                 final day = col < week.length ? week[col] : null;
                 // count < 0 表示当前月份之外的占位空格，渲染为透明
                 final isEmpty = day == null || day.count < 0;
-                final intensity =
-                    (day != null && maxCount > 0) ? day.count / maxCount : 0.0;
+                final intensity = (day != null && maxCount > 0)
+                    ? day.count / maxCount
+                    : 0.0;
                 // 非空格子的颜色：无任务=极浅底色，有任务=随完成数加深（0.2 ~ 1.0）
                 final Color cellColor;
                 if (isEmpty) {
@@ -359,7 +419,9 @@ class ContributionHeatmap extends StatelessWidget {
                 } else if (day.count == 0) {
                   cellColor = baseColor.withValues(alpha: 0.08);
                 } else {
-                  cellColor = baseColor.withValues(alpha: 0.2 + intensity * 0.8);
+                  cellColor = baseColor.withValues(
+                    alpha: 0.2 + intensity * 0.8,
+                  );
                 }
                 return Padding(
                   padding: EdgeInsets.only(right: col < 6 ? 2 : 0),
@@ -380,7 +442,12 @@ class ContributionHeatmap extends StatelessWidget {
     );
   }
 
-  Widget _buildSummaryItem(BuildContext context, String label, String value, String unit) {
+  Widget _buildSummaryItem(
+    BuildContext context,
+    String label,
+    String value,
+    String unit,
+  ) {
     return Column(
       children: [
         Text(
@@ -395,7 +462,8 @@ class ContributionHeatmap extends StatelessWidget {
           '$label($unit)',
           style: TextStyle(
             fontSize: 10,
-            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.6),
           ),
         ),
       ],
@@ -420,7 +488,9 @@ class TagDistributionChart extends StatelessWidget {
       return const Center(child: Text('暂无标签数据'));
     }
 
-    final maxTotal = tagStats.map((t) => t.total).reduce((a, b) => a > b ? a : b);
+    final maxTotal = tagStats
+        .map((t) => t.total)
+        .reduce((a, b) => a > b ? a : b);
 
     return Column(
       children: tagStats.take(5).map((tag) {
@@ -524,7 +594,10 @@ class WeekdayDistributionChart extends StatelessWidget {
                   height: 16,
                   child: Text(
                     '$count',
-                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -592,16 +665,14 @@ class StreakCard extends StatelessWidget {
                     color: color,
                   ),
                 ),
-                const Text(
-                  '当前连续',
-                  style: TextStyle(fontSize: 12),
-                ),
+                const Text('当前连续', style: TextStyle(fontSize: 12)),
               ],
             ),
             Container(
               height: 40,
               width: 1,
-              color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+              color: Theme.of(context).colorScheme.outline
+                  .withValues(alpha: 0.2),
             ),
             Column(
               children: [
@@ -615,10 +686,7 @@ class StreakCard extends StatelessWidget {
                     color: color,
                   ),
                 ),
-                const Text(
-                  '最长连续',
-                  style: TextStyle(fontSize: 12),
-                ),
+                const Text('最长连续', style: TextStyle(fontSize: 12)),
               ],
             ),
           ],

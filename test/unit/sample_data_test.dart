@@ -42,8 +42,11 @@ void main() {
       where: 'task_id = ?',
       whereArgs: [taskId],
     );
-    expect(rules, isNotEmpty,
-        reason: 'welcome task must be recurring to demonstrate 跳过');
+    expect(
+      rules,
+      isNotEmpty,
+      reason: 'welcome task must be recurring to demonstrate 跳过',
+    );
     expect(rules.first['type'], 'daily');
   });
 

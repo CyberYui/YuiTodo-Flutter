@@ -121,9 +121,7 @@ class RecurrenceCalculator {
 
     // For count-limited rules we must count from the anchor; otherwise we can
     // start at the requested range for efficiency.
-    final start = countLimited
-        ? a
-        : (a.isAfter(rangeStart) ? a : rangeStart);
+    final start = countLimited ? a : (a.isAfter(rangeStart) ? a : rangeStart);
     final effectiveEndDate = endType == 'date' && endDate != null
         ? dateOnly(endDate)
         : null;
@@ -261,8 +259,7 @@ class RecurrenceCalculator {
         return daysBetween(anchor, d) % (7 * interval) == 0;
 
       case RecurrenceType.monthly:
-        final months =
-            (d.year - anchor.year) * 12 + (d.month - anchor.month);
+        final months = (d.year - anchor.year) * 12 + (d.month - anchor.month);
         if (months < 0 || months % interval != 0) return false;
         final lastDay = DateTime(d.year, d.month + 1, 0).day;
         switch (monthMode) {

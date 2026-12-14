@@ -50,8 +50,10 @@ class _AnimatedEntryState extends State<AnimatedEntry>
     ).animate(curved);
     _scale = Tween<double>(begin: 0.985, end: 1).animate(curved);
 
-    final delayMs = (widget.index * widget.stagger.inMilliseconds)
-        .clamp(0, widget.maxStagger.inMilliseconds);
+    final delayMs = (widget.index * widget.stagger.inMilliseconds).clamp(
+      0,
+      widget.maxStagger.inMilliseconds,
+    );
     if (delayMs <= 0) {
       _controller.forward();
     } else {

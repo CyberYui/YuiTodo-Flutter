@@ -361,7 +361,12 @@ class TaskRepository {
 
   Future<void> updateRecurrenceRule(RecurrenceRule rule) async {
     final db = await _db.database;
-    await db.update('recurrence_rule', rule.toMap(), where: 'id = ?', whereArgs: [rule.id]);
+    await db.update(
+      'recurrence_rule',
+      rule.toMap(),
+      where: 'id = ?',
+      whereArgs: [rule.id],
+    );
   }
 
   Future<void> deleteRecurrenceRule(int ruleId) async {
@@ -421,20 +426,15 @@ class TaskRepository {
     int? completedAt,
   }) async {
     final db = await _db.database;
-    await db.insert(
-      'task_occurrence',
-      {
-        'task_id': taskId,
-        'occurrence_day': ymdKey(day),
-        'state': state,
-        'completed_at': completedAt ??
-            (state == 'done'
-                ? DateTime.now().millisecondsSinceEpoch
-                : null),
-        'created_at': DateTime.now().millisecondsSinceEpoch,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('task_occurrence', {
+      'task_id': taskId,
+      'occurrence_day': ymdKey(day),
+      'state': state,
+      'completed_at':
+          completedAt ??
+          (state == 'done' ? DateTime.now().millisecondsSinceEpoch : null),
+      'created_at': DateTime.now().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<void> clearOccurrence(int taskId, DateTime day) async {
@@ -493,19 +493,14 @@ class TaskRepository {
     String status,
   ) async {
     final db = await _db.database;
-    await db.insert(
-      'task_step_occurrence',
-      {
-        'step_id': stepId,
-        'task_id': taskId,
-        'occurrence_day': ymdKey(day),
-        'status': status,
-        'updated_at': DateTime.now().millisecondsSinceEpoch,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('task_step_occurrence', {
+      'step_id': stepId,
+      'task_id': taskId,
+      'occurrence_day': ymdKey(day),
+      'status': status,
+      'updated_at': DateTime.now().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
-
 
   // ---------------------------------------------------------------------------
   // Focus sessions
@@ -565,7 +560,6 @@ class TaskRepository {
     });
   }
 
-
   // ---------------------------------------------------------------------------
   // Habits
   // ---------------------------------------------------------------------------
@@ -579,7 +573,6 @@ class TaskRepository {
     );
     return maps.map(Task.fromMap).toList();
   }
-
 
   /// Full-text-ish search across title, note, subtask titles and tag names.
   /// Includes completed tasks, excludes the recycle bin.
@@ -758,5 +751,4 @@ class TaskRepository {
       }
     });
   }
-
 }

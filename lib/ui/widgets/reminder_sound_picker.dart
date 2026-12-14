@@ -85,16 +85,15 @@ class _ReminderSoundPickerState extends State<ReminderSoundPicker>
                         : Icons.music_note_outlined,
                   ),
                   title: Text(option.label),
-                  subtitle:
-                      option.key == null ? const Text('使用系统默认通知音') : null,
+                  subtitle: option.key == null ? const Text('使用系统默认通知音') : null,
                   trailing: _preview.isPlaying(option.key)
                       ? PlayingBars(color: theme.colorScheme.primary)
                       : _selected == option.key
-                          ? const Icon(Icons.check)
-                          : Icon(
-                              Icons.play_circle_outline,
-                              color: theme.colorScheme.outline,
-                            ),
+                      ? const Icon(Icons.check)
+                      : Icon(
+                          Icons.play_circle_outline,
+                          color: theme.colorScheme.outline,
+                        ),
                   onTap: () => _select(option),
                 ),
               Padding(

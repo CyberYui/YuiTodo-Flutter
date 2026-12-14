@@ -284,12 +284,7 @@ class Tag {
     return {'id': id, 'name': name, 'color': color, 'created_at': createdAt};
   }
 
-  Tag copyWith({
-    int? id,
-    String? name,
-    String? color,
-    int? createdAt,
-  }) {
+  Tag copyWith({int? id, String? name, String? color, int? createdAt}) {
     return Tag(
       id: id ?? this.id,
       name: name ?? this.name,

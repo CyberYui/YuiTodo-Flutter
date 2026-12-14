@@ -16,7 +16,9 @@ class SoundPreview extends ChangeNotifier {
   static final SoundPreview instance = SoundPreview._();
 
   @visibleForTesting
-  static const MethodChannel channel = MethodChannel('com.yuitodo/sound_preview');
+  static const MethodChannel channel = MethodChannel(
+    'com.yuitodo/sound_preview',
+  );
 
   String? _playingKey;
   bool _active = false;
@@ -40,10 +42,7 @@ class SoundPreview extends ChangeNotifier {
     final raw = reminderSoundFor(key).rawName;
     notifyListeners();
     try {
-      await channel.invokeMethod<bool>('play', {
-        'raw': raw,
-        'token': token,
-      });
+      await channel.invokeMethod<bool>('play', {'raw': raw, 'token': token});
     } on PlatformException {
       _clear(token);
     } on MissingPluginException {

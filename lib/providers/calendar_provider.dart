@@ -7,13 +7,13 @@ import 'occurrence_provider.dart';
 /// Occurrences for the calendar's visible range (focused month plus the
 /// leading/trailing days of the adjacent months).
 final calendarProvider =
-    StateNotifierProvider<CalendarNotifier, AsyncValue<List<TaskOccurrence>>>(
-        (ref) {
-  return CalendarNotifier(ref.watch(taskDateQueryEngineProvider));
-});
+    StateNotifierProvider<CalendarNotifier, AsyncValue<List<TaskOccurrence>>>((
+      ref,
+    ) {
+      return CalendarNotifier(ref.watch(taskDateQueryEngineProvider));
+    });
 
-class CalendarNotifier
-    extends StateNotifier<AsyncValue<List<TaskOccurrence>>> {
+class CalendarNotifier extends StateNotifier<AsyncValue<List<TaskOccurrence>>> {
   final TaskDateQueryEngine _engine;
 
   /// Recently queried months, keyed by `year-month`.

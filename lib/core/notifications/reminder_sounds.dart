@@ -24,14 +24,14 @@ class ReminderSoundOption {
       rawName == null ? null : RawResourceAndroidNotificationSound(rawName!);
 
   AndroidNotificationChannel get channel => AndroidNotificationChannel(
-        channelId,
-        channelName,
-        description: '任务提醒',
-        importance: Importance.max,
-        playSound: true,
-        enableVibration: true,
-        sound: sound,
-      );
+    channelId,
+    channelName,
+    description: '任务提醒',
+    importance: Importance.max,
+    playSound: true,
+    enableVibration: true,
+    sound: sound,
+  );
 }
 
 /// Order is used by the picker; the first entry is the default.

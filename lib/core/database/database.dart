@@ -226,7 +226,6 @@ class AppDatabase {
     await db.execute(
       'CREATE INDEX IF NOT EXISTS idx_task_tag_tag_id ON task_tag(tag_id)',
     );
-
   }
 
   Future<void> _upgradeDatabase(
@@ -259,14 +258,17 @@ class AppDatabase {
       final columns = await db.rawQuery('PRAGMA table_info(recurrence_rule)');
       final columnNames = columns.map((c) => c['name'] as String).toList();
       if (!columnNames.contains('task_id')) {
-        await db.execute('ALTER TABLE recurrence_rule ADD COLUMN task_id INTEGER');
+        await db.execute(
+          'ALTER TABLE recurrence_rule ADD COLUMN task_id INTEGER',
+        );
       }
     }
     if (oldVersion < 6) {
       // 1) Add the richer recurrence-rule columns (idempotent).
-      final ruleColumns = await db.rawQuery('PRAGMA table_info(recurrence_rule)');
-      final ruleNames =
-          ruleColumns.map((c) => c['name'] as String).toSet();
+      final ruleColumns = await db.rawQuery(
+        'PRAGMA table_info(recurrence_rule)',
+      );
+      final ruleNames = ruleColumns.map((c) => c['name'] as String).toSet();
       Future<void> addRuleColumn(String name, String ddl) async {
         if (!ruleNames.contains(name)) {
           await db.execute('ALTER TABLE recurrence_rule ADD COLUMN $ddl');
@@ -305,8 +307,7 @@ class AppDatabase {
       final tplRows = await db.rawQuery(
         'SELECT task_id FROM recurrence_rule WHERE task_id IS NOT NULL',
       );
-      final templateIds =
-          tplRows.map((r) => r['task_id'] as int).toSet();
+      final templateIds = tplRows.map((r) => r['task_id'] as int).toSet();
 
       final instanceRows = await db.query(
         'task',
@@ -336,17 +337,13 @@ class AppDatabase {
           if (startDate != null) {
             final d = DateTime.fromMillisecondsSinceEpoch(startDate);
             final day = d.year * 10000 + d.month * 100 + d.day;
-            await db.insert(
-              'task_occurrence',
-              {
-                'task_id': sourceId,
-                'occurrence_day': day,
-                'state': 'done',
-                'completed_at': row['updated_at'],
-                'created_at': DateTime.now().millisecondsSinceEpoch,
-              },
-              conflictAlgorithm: ConflictAlgorithm.replace,
-            );
+            await db.insert('task_occurrence', {
+              'task_id': sourceId,
+              'occurrence_day': day,
+              'state': 'done',
+              'completed_at': row['updated_at'],
+              'created_at': DateTime.now().millisecondsSinceEpoch,
+            }, conflictAlgorithm: ConflictAlgorithm.replace);
           }
         }
         await db.delete('task', where: 'id = ?', whereArgs: [taskId]);
@@ -406,10 +403,14 @@ class AppDatabase {
       final columns = await db.rawQuery('PRAGMA table_info(task)');
       final names = columns.map((c) => c['name'] as String).toSet();
       if (!names.contains('is_habit')) {
-        await db.execute('ALTER TABLE task ADD COLUMN is_habit INTEGER DEFAULT 0');
+        await db.execute(
+          'ALTER TABLE task ADD COLUMN is_habit INTEGER DEFAULT 0',
+        );
       }
       if (!names.contains('habit_target_per_week')) {
-        await db.execute('ALTER TABLE task ADD COLUMN habit_target_per_week INTEGER DEFAULT 7');
+        await db.execute(
+          'ALTER TABLE task ADD COLUMN habit_target_per_week INTEGER DEFAULT 7',
+        );
       }
       await db.execute('''
         CREATE TABLE IF NOT EXISTS task_reminder (
@@ -441,10 +442,8 @@ class AppDatabase {
              AND ts.task_id IN (SELECT task_id FROM recurrence_rule)''',
         [todayKey, nowMs],
       );
-      await db.rawUpdate(
-        '''UPDATE task_step SET status = 'pending'
-           WHERE task_id IN (SELECT task_id FROM recurrence_rule)''',
-      );
+      await db.rawUpdate('''UPDATE task_step SET status = 'pending'
+           WHERE task_id IN (SELECT task_id FROM recurrence_rule)''');
     }
 
     if (oldVersion < 11) {

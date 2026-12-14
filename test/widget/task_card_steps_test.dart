@@ -19,11 +19,12 @@ void main() {
   }
 
   Widget wrap(Widget child) => ProviderScope(
-        child: MaterialApp(home: Scaffold(body: child)),
-      );
+    child: MaterialApp(home: Scaffold(body: child)),
+  );
 
-  testWidgets('collapsed card previews three steps and shows expand action',
-      (tester) async {
+  testWidgets('collapsed card previews three steps and shows expand action', (
+    tester,
+  ) async {
     var toggled = false;
     await tester.pumpWidget(
       wrap(
@@ -49,8 +50,9 @@ void main() {
     expect(toggled, isTrue);
   });
 
-  testWidgets('expanded card shows every step and a collapse action',
-      (tester) async {
+  testWidgets('expanded card shows every step and a collapse action', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(
         TaskCard(

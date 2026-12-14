@@ -1,4 +1,3 @@
-
 /// ============================================================================
 /// Font pairing catalog
 /// ============================================================================
@@ -31,10 +30,7 @@ class FontPair {
 /// All available font pairings.
 class AppFontPairs {
   static const List<FontPair> pairs = [
-    FontPair(
-      name: '系统默认',
-      description: '使用系统默认字体（不指定 fontFamily）',
-    ),
+    FontPair(name: '系统默认', description: '使用系统默认字体（不指定 fontFamily）'),
 
     // ---- Open-source fonts (SIL OFL 1.1) ----
     FontPair(
@@ -67,7 +63,6 @@ class AppFontPairs {
       englishFontFamily: 'IBMPlexMono',
       description: '等宽西文/数字，中文自动回退（SIL OFL 1.1）',
     ),
-
   ];
 
   /// Get a font pair by index, falling back to the system default.

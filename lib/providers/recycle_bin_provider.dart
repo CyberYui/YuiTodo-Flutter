@@ -6,8 +6,8 @@ import '../../repositories/task_repository.dart';
 /// Recycle Bin Provider - tracks deleted tasks (DB-backed)
 final recycleBinProvider =
     StateNotifierProvider<RecycleBinNotifier, AsyncValue<List<Task>>>((ref) {
-  return RecycleBinNotifier(ref.watch(taskRepositoryProvider));
-});
+      return RecycleBinNotifier(ref.watch(taskRepositoryProvider));
+    });
 
 class RecycleBinNotifier extends StateNotifier<AsyncValue<List<Task>>> {
   final TaskRepository _repo;

@@ -6,17 +6,11 @@ import 'package:yuitodo/models/task.dart';
 void main() {
   group('startOfWeek', () {
     test('Monday start snaps a Wednesday back to Monday', () {
-      expect(
-        startOfWeek(DateTime(2026, 10, 21), 0),
-        DateTime(2026, 10, 19),
-      );
+      expect(startOfWeek(DateTime(2026, 10, 21), 0), DateTime(2026, 10, 19));
     });
 
     test('Sunday start snaps a Wednesday back to Sunday', () {
-      expect(
-        startOfWeek(DateTime(2026, 10, 21), 1),
-        DateTime(2026, 10, 18),
-      );
+      expect(startOfWeek(DateTime(2026, 10, 21), 1), DateTime(2026, 10, 18));
     });
 
     test('Sunday itself is the week start when Sunday is configured', () {

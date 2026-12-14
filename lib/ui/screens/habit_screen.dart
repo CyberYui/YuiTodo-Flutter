@@ -63,9 +63,8 @@ class HabitScreen extends ConsumerWidget {
                         child: ChoiceChip(
                           label: Text('$r 天'),
                           selected: range == r,
-                          onSelected: (_) => ref
-                              .read(habitRangeProvider.notifier)
-                              .state = r,
+                          onSelected: (_) =>
+                              ref.read(habitRangeProvider.notifier).state = r,
                         ),
                       ),
                   ],
@@ -139,8 +138,7 @@ class HabitScreen extends ConsumerWidget {
                     habit.todayDone
                         ? Icons.check_circle
                         : Icons.circle_outlined,
-                    color:
-                        habit.todayDone ? color : theme.colorScheme.outline,
+                    color: habit.todayDone ? color : theme.colorScheme.outline,
                     size: 30,
                   ),
                   onPressed: () => _toggle(ref, habit),
@@ -250,11 +248,15 @@ class HabitScreen extends ConsumerWidget {
                       onTap: () => setState(() => color = c),
                       child: CircleAvatar(
                         radius: 14,
-                        backgroundColor:
-                            Color(int.parse(c.replaceFirst('#', '0xFF'))),
+                        backgroundColor: Color(
+                          int.parse(c.replaceFirst('#', '0xFF')),
+                        ),
                         child: selected
-                            ? const Icon(Icons.check,
-                                size: 14, color: Colors.white)
+                            ? const Icon(
+                                Icons.check,
+                                size: 14,
+                                color: Colors.white,
+                              )
                             : null,
                       ),
                     );
@@ -299,23 +301,27 @@ class HabitScreen extends ConsumerWidget {
     final repo = ref.read(taskRepositoryProvider);
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final id = await repo.createTask(Task(
-      title: title,
-      color: color,
-      isHabit: true,
-      habitTargetPerWeek: target,
-      startDate: today.millisecondsSinceEpoch,
-      startTime: today.millisecondsSinceEpoch,
-      endTime: today.add(const Duration(days: 1)).millisecondsSinceEpoch,
-      createdAt: now.millisecondsSinceEpoch,
-      updatedAt: now.millisecondsSinceEpoch,
-    ));
-    await repo.createRecurrenceRule(RecurrenceRule(
-      taskId: id,
-      type: 'daily',
-      interval: 1,
-      createdAt: now.millisecondsSinceEpoch,
-    ));
+    final id = await repo.createTask(
+      Task(
+        title: title,
+        color: color,
+        isHabit: true,
+        habitTargetPerWeek: target,
+        startDate: today.millisecondsSinceEpoch,
+        startTime: today.millisecondsSinceEpoch,
+        endTime: today.add(const Duration(days: 1)).millisecondsSinceEpoch,
+        createdAt: now.millisecondsSinceEpoch,
+        updatedAt: now.millisecondsSinceEpoch,
+      ),
+    );
+    await repo.createRecurrenceRule(
+      RecurrenceRule(
+        taskId: id,
+        type: 'daily',
+        interval: 1,
+        createdAt: now.millisecondsSinceEpoch,
+      ),
+    );
     ref.invalidate(habitProvider);
     await ref.read(occurrenceListProvider.notifier).load();
   }

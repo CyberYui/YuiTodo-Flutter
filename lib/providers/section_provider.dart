@@ -22,19 +22,20 @@ extension HomeSectionLabel on HomeSection {
 
 /// Collapse state per section, persisted in SharedPreferences.
 final sectionCollapseProvider =
-    StateNotifierProvider<SectionCollapseNotifier, Map<HomeSection, bool>>(
-        (ref) {
-  return SectionCollapseNotifier(ref.watch(appPrefsProvider));
-});
+    StateNotifierProvider<SectionCollapseNotifier, Map<HomeSection, bool>>((
+      ref,
+    ) {
+      return SectionCollapseNotifier(ref.watch(appPrefsProvider));
+    });
 
 class SectionCollapseNotifier extends StateNotifier<Map<HomeSection, bool>> {
   final AppPrefs _prefs;
 
   SectionCollapseNotifier(this._prefs)
-      : super({
-          for (final s in HomeSection.values)
-            s: _prefs.getSectionCollapsed(s.name),
-        });
+    : super({
+        for (final s in HomeSection.values)
+          s: _prefs.getSectionCollapsed(s.name),
+      });
 
   void toggle(HomeSection section) {
     final next = Map<HomeSection, bool>.from(state);
@@ -47,8 +48,8 @@ class SectionCollapseNotifier extends StateNotifier<Map<HomeSection, bool>> {
 /// Section display order, persisted in SharedPreferences.
 final sectionOrderProvider =
     StateNotifierProvider<SectionOrderNotifier, List<HomeSection>>((ref) {
-  return SectionOrderNotifier(ref.watch(appPrefsProvider));
-});
+      return SectionOrderNotifier(ref.watch(appPrefsProvider));
+    });
 
 class SectionOrderNotifier extends StateNotifier<List<HomeSection>> {
   final AppPrefs _prefs;

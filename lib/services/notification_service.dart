@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -13,6 +14,7 @@ import '../core/notifications/reminder_sounds.dart';
 import '../core/utils/reminder_scheduler.dart';
 import '../models/recurrence_rule.dart';
 import '../models/task.dart';
+
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -64,7 +66,8 @@ class NotificationService {
     if (Platform.isAndroid) {
       final android = _plugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (android != null) {
         for (final option in reminderSounds) {
           await android.createNotificationChannel(option.channel);
@@ -81,7 +84,8 @@ class NotificationService {
     if (Platform.isAndroid) {
       final android = _plugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (android != null) {
         final granted = await android.areNotificationsEnabled();
         return granted ?? false;
@@ -96,7 +100,8 @@ class NotificationService {
     if (!kIsWeb && Platform.isAndroid) {
       final android = _plugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (android != null) {
         final granted = await android.requestNotificationsPermission();
         return granted ?? false;
@@ -208,8 +213,10 @@ class NotificationService {
     // is more accurate than permission_handler's SCHEDULE_EXACT_ALARM check.
     AndroidScheduleMode scheduleMode = AndroidScheduleMode.exactAllowWhileIdle;
     if (Platform.isAndroid) {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       final canExact = await android?.canScheduleExactNotifications() ?? false;
       if (!canExact) {
         scheduleMode = AndroidScheduleMode.inexactAllowWhileIdle;
@@ -217,7 +224,9 @@ class NotificationService {
       }
     }
 
-    debugPrint('Scheduling notification: id=$id, title=$title, time=$scheduledTime, tzTime=$tzScheduledTime');
+    debugPrint(
+      'Scheduling notification: id=$id, title=$title, time=$scheduledTime, tzTime=$tzScheduledTime',
+    );
 
     try {
       await _plugin.zonedSchedule(
@@ -284,9 +293,9 @@ class NotificationService {
     final extraCount = extraTimes.length;
 
     List<int> siblingsFor(int index) => <int>[
-          recurring ? base + index + 1 : taskId,
-          for (var r = 0; r < extraCount; r++) base + 100 + r * 10 + index,
-        ];
+      recurring ? base + index + 1 : taskId,
+      for (var r = 0; r < extraCount; r++) base + 100 + r * 10 + index,
+    ];
 
     final primary = primaryTimes.take(_maxOccurrences).toList();
     for (var i = 0; i < primary.length; i++) {
@@ -318,8 +327,7 @@ class NotificationService {
           scheduledTime: times[i],
           subText: '提前提醒 · ${formatNotificationTime(times[i])}',
           soundKey: soundKey,
-          occurrenceDay:
-              ymdKey(times[i].add(Duration(minutes: offset))),
+          occurrenceDay: ymdKey(times[i].add(Duration(minutes: offset))),
           siblingIds: siblingsFor(i),
           color: color,
           bigText: bigText,
@@ -493,17 +501,13 @@ Future<void> _handleComplete(Map<String, dynamic> data) async {
     final now = DateTime.now().millisecondsSinceEpoch;
     if (recurring) {
       if (occurrenceDay != null) {
-        await db.insert(
-          'task_occurrence',
-          {
-            'task_id': taskId,
-            'occurrence_day': occurrenceDay,
-            'state': 'done',
-            'completed_at': now,
-            'created_at': now,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        await db.insert('task_occurrence', {
+          'task_id': taskId,
+          'occurrence_day': occurrenceDay,
+          'state': 'done',
+          'completed_at': now,
+          'created_at': now,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     } else {
       await db.update(
@@ -527,7 +531,8 @@ Future<void> _handleSnooze(
   String payload,
   int minutes,
 ) async {
-  final id = (data['id'] as num?)?.toInt() ??
+  final id =
+      (data['id'] as num?)?.toInt() ??
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
   final title = data['title'] as String? ?? '任务提醒';
   final body = data['body'] as String? ?? '任务提醒';
@@ -545,8 +550,10 @@ Future<void> _handleSnooze(
   await plugin.initialize(const InitializationSettings(android: android));
 
   // Channels usually already exist; recreating is a no-op unless missing.
-  final androidPlugin = plugin.resolvePlatformSpecificImplementation<
-      AndroidFlutterLocalNotificationsPlugin>();
+  final androidPlugin = plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
   await androidPlugin?.createNotificationChannel(soundOption.channel);
 
   final when = tz.TZDateTime.now(location).add(Duration(minutes: minutes));

@@ -171,17 +171,15 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
       if (!mounted) return;
     }
     final step = _steps[index];
-    final newStatus =
-        _statusForStep(step) == 'completed' ? 'pending' : 'completed';
+    final newStatus = _statusForStep(step) == 'completed'
+        ? 'pending'
+        : 'completed';
     final taskId = widget.task?.id;
 
     if (_isRecurring && step.id != null && taskId != null) {
-      await ref.read(taskRepositoryProvider).setStepOccurrenceStatus(
-            step.id!,
-            taskId,
-            DateTime.now(),
-            newStatus,
-          );
+      await ref
+          .read(taskRepositoryProvider)
+          .setStepOccurrenceStatus(step.id!, taskId, DateTime.now(), newStatus);
       if (!mounted) return;
       setState(() => _todayStepStatus[step.id!] = newStatus);
       return;
@@ -286,12 +284,14 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         // Create recurrence rule if recurring. The rule lives in its own
         // table; the task itself stays a single template row.
         if (_recurrenceType != RecurrenceType.none) {
-          await repo.createRecurrenceRule(RecurrenceRule(
-            taskId: taskId,
-            type: _recurrenceType.name,
-            interval: _recurrenceInterval,
-            createdAt: now,
-          ));
+          await repo.createRecurrenceRule(
+            RecurrenceRule(
+              taskId: taskId,
+              type: _recurrenceType.name,
+              interval: _recurrenceInterval,
+              createdAt: now,
+            ),
+          );
         }
         await ref.read(taskListProvider.notifier).loadTasks();
       } else {
@@ -302,8 +302,10 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         // Keep existing step ids so per-occurrence history survives edits.
         // Removed steps are deleted; existing steps are updated in place.
         final existingSteps = await repo.getStepsForTask(taskId);
-        final incomingIds =
-            _steps.where((s) => s.id != null).map((s) => s.id!).toSet();
+        final incomingIds = _steps
+            .where((s) => s.id != null)
+            .map((s) => s.id!)
+            .toSet();
         for (final step in existingSteps) {
           if (step.id != null && !incomingIds.contains(step.id)) {
             await repo.deleteStep(step.id!);
@@ -312,20 +314,24 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         for (int i = 0; i < _steps.length; i++) {
           final step = _steps[i];
           if (step.id != null) {
-            await repo.updateStep(TaskStep(
-              id: step.id,
-              taskId: taskId,
-              title: step.title,
-              sortOrder: i,
-              status: step.status,
-            ));
+            await repo.updateStep(
+              TaskStep(
+                id: step.id,
+                taskId: taskId,
+                title: step.title,
+                sortOrder: i,
+                status: step.status,
+              ),
+            );
           } else {
-            await repo.createStep(TaskStep(
-              taskId: taskId,
-              title: step.title,
-              sortOrder: i,
-              status: step.status,
-            ));
+            await repo.createStep(
+              TaskStep(
+                taskId: taskId,
+                title: step.title,
+                sortOrder: i,
+                status: step.status,
+              ),
+            );
           }
         }
 
@@ -348,17 +354,21 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
             await repo.deleteRecurrenceRule(existingRule.id!);
           }
         } else if (existingRule == null) {
-          await repo.createRecurrenceRule(RecurrenceRule(
-            taskId: taskId,
-            type: _recurrenceType.name,
-            interval: _recurrenceInterval,
-            createdAt: DateTime.now().millisecondsSinceEpoch,
-          ));
+          await repo.createRecurrenceRule(
+            RecurrenceRule(
+              taskId: taskId,
+              type: _recurrenceType.name,
+              interval: _recurrenceInterval,
+              createdAt: DateTime.now().millisecondsSinceEpoch,
+            ),
+          );
         } else {
-          await repo.updateRecurrenceRule(existingRule.copyWith(
-            type: _recurrenceType.name,
-            interval: _recurrenceInterval,
-          ));
+          await repo.updateRecurrenceRule(
+            existingRule.copyWith(
+              type: _recurrenceType.name,
+              interval: _recurrenceInterval,
+            ),
+          );
         }
 
         await ref.read(taskListProvider.notifier).loadTasks();
@@ -371,8 +381,9 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
       // Schedule notifications after pop (fire-and-forget). Recurring tasks
       // get their next 7 occurrences pre-scheduled.
       if (_reminderTime != null || _reminders.isNotEmpty) {
-        final rulesMap =
-            await ref.read(taskRepositoryProvider).getRecurrenceRuleMap();
+        final rulesMap = await ref
+            .read(taskRepositoryProvider)
+            .getRecurrenceRuleMap();
         _scheduleNotification(taskId, task, rulesMap[taskId], _reminders);
       } else {
         await NotificationService.instance.cancelTaskReminders(taskId);
@@ -392,8 +403,8 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
     List<TaskReminder> extras,
   ) async {
     try {
-      final hasPermission =
-          await NotificationService.instance.requestPermission();
+      final hasPermission = await NotificationService.instance
+          .requestPermission();
       if (!hasPermission) return;
 
       final now = DateTime.now();
@@ -659,7 +670,9 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                                   color: theme.colorScheme.outline,
                                   width: 3,
                                 )
-                              : Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+                              : Border.all(
+                                  color: Colors.grey.withValues(alpha: 0.2),
+                                ),
                           boxShadow: isSelected
                               ? [
                                   BoxShadow(
@@ -833,7 +846,8 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                 const Text('提醒'),
                 const SizedBox(width: 4),
                 HelpIcon(
-                  text: '设置任务提醒时间。\n\n'
+                  text:
+                      '设置任务提醒时间。\n\n'
                       '可添加多个「提前 X 分钟」提醒，按任务开始时间计算；'
                       '重复任务按每次发生计算。\n\n'
                       '需要开启通知权限才能正常收到提醒。',
@@ -975,7 +989,11 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
     );
   }
 
-  Widget _buildSection({required String title, Widget? titleWidget, required Widget child}) {
+  Widget _buildSection({
+    required String title,
+    Widget? titleWidget,
+    required Widget child,
+  }) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -988,14 +1006,16 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: titleWidget ?? Text(
-              title,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
+            child:
+                titleWidget ??
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),

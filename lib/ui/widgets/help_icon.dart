@@ -5,11 +5,7 @@ class HelpIcon extends StatelessWidget {
   final String text;
   final double size;
 
-  const HelpIcon({
-    super.key,
-    required this.text,
-    this.size = 16,
-  });
+  const HelpIcon({super.key, required this.text, this.size = 16});
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +37,7 @@ class SectionHeaderWithHelp extends StatelessWidget {
   final String title;
   final String? helpText;
 
-  const SectionHeaderWithHelp({
-    super.key,
-    required this.title,
-    this.helpText,
-  });
+  const SectionHeaderWithHelp({super.key, required this.title, this.helpText});
 
   @override
   Widget build(BuildContext context) {

@@ -31,7 +31,8 @@ class _NotificationSettingsScreenState
     bool? exact;
     final android = FlutterLocalNotificationsPlugin()
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (android != null) {
       exact = await android.canScheduleExactNotifications();
     }
@@ -72,9 +73,8 @@ class _NotificationSettingsScreenState
       scheduledTime: DateTime.now().add(const Duration(seconds: 30)),
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('已安排 30 秒后的提醒，请立即退到桌面或锁屏')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('已安排 30 秒后的提醒，请立即退到桌面或锁屏')));
   }
 
   Widget _statusTile({
@@ -93,10 +93,7 @@ class _NotificationSettingsScreenState
         subtitle: Text(subtitle),
         trailing: granted
             ? const Icon(Icons.check_circle, color: Colors.green)
-            : TextButton(
-                onPressed: onRequest,
-                child: const Text('去允许'),
-              ),
+            : TextButton(onPressed: onRequest, child: const Text('去允许')),
       ),
     );
   }
@@ -135,18 +132,14 @@ class _NotificationSettingsScreenState
           _statusTile(
             icon: Icons.alarm_outlined,
             title: '精确闹钟',
-            subtitle: _exactAlarm == true
-                ? '已允许，提醒更准时'
-                : '未允许，提醒可能延迟',
+            subtitle: _exactAlarm == true ? '已允许，提醒更准时' : '未允许，提醒可能延迟',
             ok: _exactAlarm,
             onRequest: _requestExactAlarm,
           ),
           _statusTile(
             icon: Icons.battery_saver_outlined,
             title: '电池优化',
-            subtitle: batteryGranted
-                ? '已忽略（推荐）'
-                : '未忽略，后台/锁屏可能收不到提醒',
+            subtitle: batteryGranted ? '已忽略（推荐）' : '未忽略，后台/锁屏可能收不到提醒',
             ok: batteryGranted,
             onRequest: _requestBattery,
           ),

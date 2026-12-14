@@ -184,8 +184,7 @@ class StatisticsCalculator {
     final dailyCompletions = _calculateDailyCompletions(tasks, 30);
 
     // Calculate weekly completions (last 12 weeks)
-    final weeklyCompletions =
-        _calculateWeeklyCompletions(tasks, 12, weekStart);
+    final weeklyCompletions = _calculateWeeklyCompletions(tasks, 12, weekStart);
 
     // Calculate heatmap data (last 365 days) - GitHub style
     final heatmapData = _calculateHeatmap(tasks, 365);
@@ -208,7 +207,8 @@ class StatisticsCalculator {
       totalSteps: totalSteps,
       completedSteps: completedSteps,
       stepCompletionRate: stepRate,
-      tagStats: tagMap.values.toList()..sort((a, b) => b.total.compareTo(a.total)),
+      tagStats: tagMap.values.toList()
+        ..sort((a, b) => b.total.compareTo(a.total)),
       currentStreak: streaks.$1,
       longestStreak: streaks.$2,
       weekdayDistribution: weekdayDist,
@@ -265,8 +265,7 @@ class StatisticsCalculator {
     final currentWeekStart = startOfWeek(now, weekStart);
 
     for (int i = weeks - 1; i >= 0; i--) {
-      final weekStartDay =
-          currentWeekStart.subtract(Duration(days: 7 * i));
+      final weekStartDay = currentWeekStart.subtract(Duration(days: 7 * i));
       final weekEnd = weekStartDay.add(const Duration(days: 7));
 
       int total = 0;
@@ -321,8 +320,9 @@ class StatisticsCalculator {
   static Map<DateTime, int> _calculateStepHeatmap(List<Task> tasks) {
     final result = <DateTime, int>{};
     for (final task in tasks) {
-      final completedSteps =
-          task.steps.where((s) => s.status == 'completed').length;
+      final completedSteps = task.steps
+          .where((s) => s.status == 'completed')
+          .length;
       if (completedSteps == 0) continue;
       final dateMs = task.startDate ?? task.startTime;
       if (dateMs == null) continue;

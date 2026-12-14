@@ -18,9 +18,7 @@ class _FontLicensesScreenState extends State<FontLicensesScreen> {
   Future<List<_FontLicense>> _load() async {
     final items = <_FontLicense>[];
     for (final meta in _fontMeta) {
-      items.add(
-        _FontLicense(meta, await rootBundle.loadString(meta.asset)),
-      );
+      items.add(_FontLicense(meta, await rootBundle.loadString(meta.asset)));
     }
     return items;
   }

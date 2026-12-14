@@ -3,11 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_state.dart';
 import 'core/theme/theme_schemes.dart';
-import 'core/theme/font_pairs.dart';  // ← 导入字体配对系统
-import 'core/theme/font_state.dart';  // ← 字体索引（已持久化）
+import 'core/theme/font_pairs.dart'; // ← 导入字体配对系统
+import 'core/theme/font_state.dart'; // ← 字体索引（已持久化）
 import 'core/storage/app_prefs.dart';
 import 'core/database/database.dart';
 import 'core/database/sample_data.dart';
@@ -61,8 +62,8 @@ class _YuiTodoAppState extends ConsumerState<YuiTodoApp> {
   @override
   Widget build(BuildContext context) {
     // ==================== 读取当前主题和字体状态 ====================
-    final themeState = ref.watch(themeStateProvider);  // 主题状态（模式、浅色/深色方案）
-    final fontIndex = ref.watch(fontIndexProvider);     // 字体索引（用户选择的字体编号）
+    final themeState = ref.watch(themeStateProvider); // 主题状态（模式、浅色/深色方案）
+    final fontIndex = ref.watch(fontIndexProvider); // 字体索引（用户选择的字体编号）
 
     // ==================== 获取字体配对 ====================
     // 根据索引获取对应的字体配对方案
@@ -72,12 +73,16 @@ class _YuiTodoAppState extends ConsumerState<YuiTodoApp> {
     // 如果 fontFamily 也为 null（系统默认），则不应用自定义字体
 
     // ==================== 获取当前主题方案 ====================
-    final lightScheme = themeSchemes[themeState.lightScheme];  // 当前浅色主题方案
-    final darkScheme = themeSchemes[themeState.darkScheme];     // 当前深色主题方案
-    
+    final lightScheme = themeSchemes[themeState.lightScheme]; // 当前浅色主题方案
+    final darkScheme = themeSchemes[themeState.darkScheme]; // 当前深色主题方案
+
     // 构建基础主题（不包含字体）
-    final baseLightTheme = lightScheme != null ? lightThemeForScheme(lightScheme) : lightTheme;
-    final baseDarkTheme = darkScheme != null ? darkThemeForScheme(darkScheme) : darkTheme;
+    final baseLightTheme = lightScheme != null
+        ? lightThemeForScheme(lightScheme)
+        : lightTheme;
+    final baseDarkTheme = darkScheme != null
+        ? darkThemeForScheme(darkScheme)
+        : darkTheme;
 
     // ==================== 构建带字体的 TextTheme ====================
     // 将 fontFamily 应用到所有文字样式
@@ -85,7 +90,7 @@ class _YuiTodoAppState extends ConsumerState<YuiTodoApp> {
     TextTheme buildTextTheme(TextTheme base) {
       // 如果 fontFamily 为 null（系统默认），直接返回原主题
       if (fontFamily == null) return base;
-      
+
       // 否则，将所有文字样式的 fontFamily 设置为用户选择的字体
       return base.copyWith(
         displayLarge: base.displayLarge?.copyWith(fontFamily: fontFamily),

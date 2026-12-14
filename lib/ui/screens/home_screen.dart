@@ -199,9 +199,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     Task? base = task;
     if (task?.id != null) {
       try {
-        base = await ref
-                .read(taskRepositoryProvider)
-                .getTaskById(task!.id!) ??
+        base =
+            await ref.read(taskRepositoryProvider).getTaskById(task!.id!) ??
             task;
       } catch (_) {
         // Fall back to the passed task if the lookup fails.
@@ -211,10 +210,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => TaskEditorScreen(
-          task: base,
-          initialTitle: initialTitle,
-        ),
+        builder: (_) =>
+            TaskEditorScreen(task: base, initialTitle: initialTitle),
       ),
     );
     if (!mounted) return;
@@ -235,9 +232,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final deletedAt = DateTime.now().millisecondsSinceEpoch;
     await ref.read(taskListProvider.notifier).softDeleteTask(task.id!);
     await NotificationService.instance.cancelTaskReminders(task.id!);
-    ref.read(recycleBinProvider.notifier).addDeleted(
-      task.copyWith(deletedAt: deletedAt),
-    );
+    ref
+        .read(recycleBinProvider.notifier)
+        .addDeleted(task.copyWith(deletedAt: deletedAt));
     await ref.read(occurrenceListProvider.notifier).load();
     if (!mounted) return;
     setState(() => _removingTaskIds.remove(id));
@@ -279,9 +276,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     await ref.read(taskListProvider.notifier).batchSoftDelete(ids);
     for (final task in deletedTasks) {
       await NotificationService.instance.cancelTaskReminders(task.id!);
-      ref.read(recycleBinProvider.notifier).addDeleted(
-            task.copyWith(deletedAt: deletedAt),
-          );
+      ref
+          .read(recycleBinProvider.notifier)
+          .addDeleted(task.copyWith(deletedAt: deletedAt));
     }
     ref.read(selectionProvider.notifier).clear();
     await ref.read(occurrenceListProvider.notifier).load();
@@ -435,10 +432,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 ),
                 onChanged: (_) => setState(() {}),
               )
-            : const Text(
-                'YuiTodo',
-                style: TextStyle(fontFamily: 'SmileySans'),
-              ),
+            : const Text('YuiTodo', style: TextStyle(fontFamily: 'SmileySans')),
         actions: [
           if (isSelectionMode) ...[
             TextButton(
@@ -510,7 +504,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   case 'stats':
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const StatisticsScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const StatisticsScreen(),
+                      ),
                     );
                     break;
                   case 'settings':
@@ -524,43 +520,53 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               itemBuilder: (_) => const [
                 PopupMenuItem(
                   value: 'search',
-                  child: Row(children: [
-                    Icon(Icons.travel_explore),
-                    SizedBox(width: 12),
-                    Text('搜索全部任务'),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.travel_explore),
+                      SizedBox(width: 12),
+                      Text('搜索全部任务'),
+                    ],
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'calendar',
-                  child: Row(children: [
-                    Icon(Icons.calendar_month),
-                    SizedBox(width: 12),
-                    Text('日历'),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.calendar_month),
+                      SizedBox(width: 12),
+                      Text('日历'),
+                    ],
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'focus',
-                  child: Row(children: [
-                    Icon(Icons.timer_outlined),
-                    SizedBox(width: 12),
-                    Text('专注'),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.timer_outlined),
+                      SizedBox(width: 12),
+                      Text('专注'),
+                    ],
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'stats',
-                  child: Row(children: [
-                    Icon(Icons.bar_chart),
-                    SizedBox(width: 12),
-                    Text('统计'),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.bar_chart),
+                      SizedBox(width: 12),
+                      Text('统计'),
+                    ],
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'settings',
-                  child: Row(children: [
-                    Icon(Icons.settings),
-                    SizedBox(width: 12),
-                    Text('设置'),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.settings),
+                      SizedBox(width: 12),
+                      Text('设置'),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -714,14 +720,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (title.isEmpty) return;
     final now = DateTime.now();
     final repo = ref.read(taskRepositoryProvider);
-    await repo.createTask(Task(
-      title: title,
-      startDate: now.millisecondsSinceEpoch,
-      startTime: now.millisecondsSinceEpoch,
-      endTime: now.add(const Duration(hours: 1)).millisecondsSinceEpoch,
-      createdAt: now.millisecondsSinceEpoch,
-      updatedAt: now.millisecondsSinceEpoch,
-    ));
+    await repo.createTask(
+      Task(
+        title: title,
+        startDate: now.millisecondsSinceEpoch,
+        startTime: now.millisecondsSinceEpoch,
+        endTime: now.add(const Duration(hours: 1)).millisecondsSinceEpoch,
+        createdAt: now.millisecondsSinceEpoch,
+        updatedAt: now.millisecondsSinceEpoch,
+      ),
+    );
     _quickAddController.clear();
     _quickAddFocus.unfocus();
     if (mounted) setState(() => _showQuickAdd = false);
@@ -820,26 +828,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  Future<void> _toggleStep(
-    Task task,
-    TaskStep step,
-    TaskOccurrence occ,
-  ) async {
+  Future<void> _toggleStep(Task task, TaskStep step, TaskOccurrence occ) async {
     if (step.id == null) return;
     final newStatus = step.status == 'completed' ? 'pending' : 'completed';
     if (occ.isRecurring) {
       // Subtasks are per-occurrence for recurring tasks.
-      await ref.read(taskRepositoryProvider).setStepOccurrenceStatus(
-            step.id!,
-            occ.task.id!,
-            occ.day,
-            newStatus,
-          );
+      await ref
+          .read(taskRepositoryProvider)
+          .setStepOccurrenceStatus(step.id!, occ.task.id!, occ.day, newStatus);
       ref
           .read(occurrenceListProvider.notifier)
           .updateStep(occ, step.id!, newStatus);
     } else {
-      await ref.read(taskRepositoryProvider).updateStepStatus(step.id!, newStatus);
+      await ref
+          .read(taskRepositoryProvider)
+          .updateStepStatus(step.id!, newStatus);
       await ref.read(taskListProvider.notifier).loadTasks();
       ref
           .read(occurrenceListProvider.notifier)
@@ -913,8 +916,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     final entries = <_SectionListEntry>[];
     for (final section in order) {
-      final items =
-          sortForManualOrder(_itemsForSection(section, base, today));
+      final items = sortForManualOrder(_itemsForSection(section, base, today));
       final collapsed = collapsedMap[section] ?? false;
       entries.add(_SectionListEntry.header(section, items.length, collapsed));
       if (!collapsed) {
@@ -970,9 +972,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             .toList();
         return _dedupeByTask(list, today, preferLatest: true);
       case HomeSection.today:
-        return occurrences
-            .where((o) => o.isPending && o.day == today)
-            .toList();
+        return occurrences.where((o) => o.isPending && o.day == today).toList();
       case HomeSection.future:
         final list = occurrences
             .where((o) => o.isPending && o.day.isAfter(today))
@@ -1170,9 +1170,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             },
             onLongPress: () => _enterSelectionMode(task.id!),
             onStepToggle: (t, s) => _toggleStep(t, s, occ),
-            showAllSteps: _expandedCards.contains(
-              '${task.id}-${occ.dayKey}',
-            ),
+            showAllSteps: _expandedCards.contains('${task.id}-${occ.dayKey}'),
             onToggleSteps: () {
               final key = '${task.id}-${occ.dayKey}';
               setState(() {
@@ -1205,11 +1203,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final colors = fadeFromSurfaceLeft
         ? [theme.colorScheme.surface, color]
         : fadeToSurfaceRight
-            ? [color, theme.colorScheme.surface]
-            : [
-                Color.lerp(color, Colors.black, 0.14)!,
-                Color.lerp(color, Colors.white, 0.10)!,
-              ];
+        ? [color, theme.colorScheme.surface]
+        : [
+            Color.lerp(color, Colors.black, 0.14)!,
+            Color.lerp(color, Colors.white, 0.10)!,
+          ];
     return CustomSlidableAction(
       onPressed: (_) => onTap(),
       padding: EdgeInsets.zero,
@@ -1270,9 +1268,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     HapticFeedback.lightImpact();
     await ref.read(occurrenceListProvider.notifier).skip(occ);
     if (!mounted) return;
-    context.showTopBanner('已跳过本次', actionLabel: '撤销', onAction: () async {
-      await ref.read(occurrenceListProvider.notifier).clear(occ);
-    });
+    context.showTopBanner(
+      '已跳过本次',
+      actionLabel: '撤销',
+      onAction: () async {
+        await ref.read(occurrenceListProvider.notifier).clear(occ);
+      },
+    );
   }
 
   Future<void> _quickReschedule(TaskOccurrence occ) async {
@@ -1300,7 +1302,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ? DateTime.fromMillisecondsSinceEpoch(task.endTime!).add(delta)
         : null;
 
-    await ref.read(taskListProvider.notifier).updateTask(
+    await ref
+        .read(taskListProvider.notifier)
+        .updateTask(
           task.copyWith(
             startDate: newStart.millisecondsSinceEpoch,
             startTime: newStart.millisecondsSinceEpoch,
@@ -1393,17 +1397,14 @@ class _SectionListEntry {
   final TaskOccurrence? occurrence;
   final int itemIndex;
 
-  const _SectionListEntry.header(
-    this.section,
-    this.count,
-    this.collapsed,
-  )  : occurrence = null,
-        itemIndex = 0;
+  const _SectionListEntry.header(this.section, this.count, this.collapsed)
+    : occurrence = null,
+      itemIndex = 0;
 
   const _SectionListEntry.item(this.occurrence, this.itemIndex)
-      : section = null,
-        count = 0,
-        collapsed = false;
+    : section = null,
+      count = 0,
+      collapsed = false;
 
   bool get isHeader => section != null;
 }

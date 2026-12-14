@@ -95,203 +95,210 @@ class TaskCard extends ConsumerWidget {
                   : null,
             ),
             child: InkWell(
-        onTap: onTap,
-        onLongPress: onLongPress,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.all(9),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ==================== 上行：色条+图标+内容+拖拽手柄 ====================
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // --- 色条：左侧4px竖向彩色条 ---
-                  Container(
-                    width: 4,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: taskColor,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-
-                  // --- 圆形图标（点击切换完成） ---
-                  GestureDetector(
-                    onTap: onToggleComplete,
-                    behavior: HitTestBehavior.opaque,
-                    child: Stack(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: taskColor.withValues(alpha: 0.15),
-                            shape: BoxShape.circle,
-                          ),
-                          child: task.icon != null
-                              ? AppIcons.isAvatar(task.icon!)
-                                    ? ClipOval(
-                                        child: Image.asset(
-                                          'assets/icons/${task.icon}.png',
-                                          width: 48,
-                                          height: 48,
-                                        ),
-                                      )
-                                    : Icon(
-                                        FlatIconMapper.getIcon(task.icon!),
-                                        size: 24,
-                                        color: taskColor,
-                                      )
-                              : Icon(Icons.task_alt, size: 24, color: taskColor),
-                        ),
-                        if (done)
-                          Positioned(
-                            right: 0,
-                            bottom: 0,
-                            child: TweenAnimationBuilder<double>(
-                              tween: Tween(begin: 0, end: 1),
-                              duration: const Duration(milliseconds: 240),
-                              curve: Curves.easeOutBack,
-                              builder: (context, value, child) {
-                                return Transform.scale(
-                                  scale: value.clamp(0, 1.2),
-                                  child: Opacity(
-                                    opacity: value.clamp(0, 1),
-                                    child: child,
-                                  ),
-                                );
-                              },
-                              child: Container(
-                                width: 18,
-                                height: 18,
-                                decoration: const BoxDecoration(
-                                  color: Colors.green,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.check,
-                                  size: 12,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-
-                  // --- 上行右侧：标题+日期+标签+备注 ---
-                  Expanded(
-                    child: Column(
+              onTap: onTap,
+              onLongPress: onLongPress,
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.all(9),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // ==================== 上行：色条+图标+内容+拖拽手柄 ====================
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // 标题行（标题左 + 日期右）
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                task.title,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  decoration: done
-                                      ? TextDecoration.lineThrough
-                                      : null,
-                                  color: done
-                                      ? theme.colorScheme.outline
-                                      : null,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            if (task.isStarred) ...[
-                              const SizedBox(width: 4),
-                              const Icon(
-                                Icons.star,
-                                size: 14,
-                                color: Colors.amber,
-                              ),
-                            ],
-                            _buildDateLabel(theme),
-                            const SizedBox(width: 36),
-                          ],
+                        // --- 色条：左侧4px竖向彩色条 ---
+                        Container(
+                          width: 4,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: taskColor,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
                         ),
+                        const SizedBox(width: 10),
 
-                        // 标签行（最多3个彩色标签）
-                        if (task.tags.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Wrap(
-                            spacing: 4,
-                            runSpacing: 2,
-                            children: task.tags.take(3).map((tag) {
-                              final tagColor = Color(
-                                int.parse(tag.color.replaceFirst('#', '0xFF')),
-                              );
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
+                        // --- 圆形图标（点击切换完成） ---
+                        GestureDetector(
+                          onTap: onToggleComplete,
+                          behavior: HitTestBehavior.opaque,
+                          child: Stack(
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 48,
                                 decoration: BoxDecoration(
-                                  color: tagColor.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(4),
+                                  color: taskColor.withValues(alpha: 0.15),
+                                  shape: BoxShape.circle,
                                 ),
-                                child: Text(
-                                  tag.name,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    color: tagColor,
-                                    fontWeight: FontWeight.w500,
+                                child: task.icon != null
+                                    ? AppIcons.isAvatar(task.icon!)
+                                          ? ClipOval(
+                                              child: Image.asset(
+                                                'assets/icons/${task.icon}.png',
+                                                width: 48,
+                                                height: 48,
+                                              ),
+                                            )
+                                          : Icon(
+                                              FlatIconMapper.getIcon(
+                                                task.icon!,
+                                              ),
+                                              size: 24,
+                                              color: taskColor,
+                                            )
+                                    : Icon(
+                                        Icons.task_alt,
+                                        size: 24,
+                                        color: taskColor,
+                                      ),
+                              ),
+                              if (done)
+                                Positioned(
+                                  right: 0,
+                                  bottom: 0,
+                                  child: TweenAnimationBuilder<double>(
+                                    tween: Tween(begin: 0, end: 1),
+                                    duration: const Duration(milliseconds: 240),
+                                    curve: Curves.easeOutBack,
+                                    builder: (context, value, child) {
+                                      return Transform.scale(
+                                        scale: value.clamp(0, 1.2),
+                                        child: Opacity(
+                                          opacity: value.clamp(0, 1),
+                                          child: child,
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      width: 18,
+                                      height: 18,
+                                      decoration: const BoxDecoration(
+                                        color: Colors.green,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.check,
+                                        size: 12,
+                                        color: Colors.white,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              );
-                            }).toList(),
+                            ],
                           ),
-                        ],
+                        ),
+                        const SizedBox(width: 12),
 
-                        // 备注预览（最多2行）
-                        if (task.note.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            task.note,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.outline,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                        // --- 上行右侧：标题+日期+标签+备注 ---
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // 标题行（标题左 + 日期右）
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      task.title,
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        decoration: done
+                                            ? TextDecoration.lineThrough
+                                            : null,
+                                        color: done
+                                            ? theme.colorScheme.outline
+                                            : null,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  if (task.isStarred) ...[
+                                    const SizedBox(width: 4),
+                                    const Icon(
+                                      Icons.star,
+                                      size: 14,
+                                      color: Colors.amber,
+                                    ),
+                                  ],
+                                  _buildDateLabel(theme),
+                                  const SizedBox(width: 36),
+                                ],
+                              ),
+
+                              // 标签行（最多3个彩色标签）
+                              if (task.tags.isNotEmpty) ...[
+                                const SizedBox(height: 4),
+                                Wrap(
+                                  spacing: 4,
+                                  runSpacing: 2,
+                                  children: task.tags.take(3).map((tag) {
+                                    final tagColor = Color(
+                                      int.parse(
+                                        tag.color.replaceFirst('#', '0xFF'),
+                                      ),
+                                    );
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: tagColor.withValues(alpha: 0.15),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Text(
+                                        tag.name,
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: tagColor,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                              ],
+
+                              // 备注预览（最多2行）
+                              if (task.note.isNotEmpty) ...[
+                                const SizedBox(height: 4),
+                                Text(
+                                  task.note,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: theme.colorScheme.outline,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ],
                           ),
-                        ],
+                        ),
                       ],
                     ),
-                  ),
 
-                ],
-              ),
-
-              // ==================== 下行：子任务预览（全宽） ====================
-              if (task.steps.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                // 子任务进度
-                Text(
-                  '子任务 ${task.steps.where((s) => s.status == 'completed').length}/${task.steps.length}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: theme.colorScheme.outline,
-                    fontWeight: FontWeight.w500,
-                  ),
+                    // ==================== 下行：子任务预览（全宽） ====================
+                    if (task.steps.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      // 子任务进度
+                      Text(
+                        '子任务 ${task.steps.where((s) => s.status == 'completed').length}/${task.steps.length}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: theme.colorScheme.outline,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      ..._buildSubtasks(),
+                    ],
+                  ],
                 ),
-                ..._buildSubtasks(),
-              ],
-            ],
-          ),
-        ),
-      ),
+              ),
+            ),
           ),
           Positioned(top: 6, right: 6, child: handle),
         ],
@@ -316,8 +323,9 @@ class TaskCard extends ConsumerWidget {
   /// 构建子任务预览列表
   List<Widget> _buildSubtasks() {
     final maxVisible = 3;
-    final visibleSteps =
-        showAllSteps ? task.steps : task.steps.take(maxVisible).toList();
+    final visibleSteps = showAllSteps
+        ? task.steps
+        : task.steps.take(maxVisible).toList();
     final remaining = task.steps.length - visibleSteps.length;
     final subtaskColor = Color(int.parse(task.color.replaceFirst('#', '0xFF')));
 

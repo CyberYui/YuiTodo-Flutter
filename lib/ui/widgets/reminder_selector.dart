@@ -65,9 +65,7 @@ class ReminderSelector extends StatelessWidget {
               ? null
               : () => _addExtra(context),
           icon: const Icon(Icons.add_alert_outlined),
-          label: Text(
-            reminders.isEmpty ? '添加提前提醒' : '再加一个提前提醒',
-          ),
+          label: Text(reminders.isEmpty ? '添加提前提醒' : '再加一个提前提醒'),
         ),
         if (reminders.isNotEmpty || isRecurring)
           Padding(
@@ -75,9 +73,7 @@ class ReminderSelector extends StatelessWidget {
             child: Text(
               reminderTime == null
                   ? '先添加定时提醒，再添加提前提醒'
-                  : (isRecurring
-                      ? '提前提醒相对定时提醒计算，按每次发生生效'
-                      : '提前提醒相对定时提醒计算'),
+                  : (isRecurring ? '提前提醒相对定时提醒计算，按每次发生生效' : '提前提醒相对定时提醒计算'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.outline,
               ),
@@ -158,8 +154,13 @@ class ReminderSelector extends StatelessWidget {
     );
     if (time == null) return;
 
-    final reminderDt =
-        DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final reminderDt = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
     onReminderTimeChanged(reminderDt.millisecondsSinceEpoch);
   }
 
@@ -182,8 +183,13 @@ class ReminderSelector extends StatelessWidget {
     );
     if (time == null) return;
 
-    final reminderDt =
-        DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final reminderDt = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
     onReminderTimeChanged(reminderDt.millisecondsSinceEpoch);
   }
 
@@ -281,9 +287,7 @@ class ReminderSelector extends StatelessWidget {
         offsetMinutes: minutes,
         createdAt: DateTime.now().millisecondsSinceEpoch,
       ),
-    ]..sort(
-        (a, b) => (a.offsetMinutes ?? 0).compareTo(b.offsetMinutes ?? 0),
-      );
+    ]..sort((a, b) => (a.offsetMinutes ?? 0).compareTo(b.offsetMinutes ?? 0));
     onRemindersChanged(next);
   }
 }

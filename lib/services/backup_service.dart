@@ -75,7 +75,8 @@ class BackupService {
       for (final step in (data['steps'] as List? ?? const <dynamic>[])) {
         await txn.insert('task_step', step as Map<String, dynamic>);
       }
-      for (final rule in (data['recurrenceRules'] as List? ?? const <dynamic>[])) {
+      for (final rule
+          in (data['recurrenceRules'] as List? ?? const <dynamic>[])) {
         await txn.insert('recurrence_rule', rule as Map<String, dynamic>);
       }
       for (final reminder
@@ -93,8 +94,7 @@ class BackupService {
           stepOccurrence as Map<String, dynamic>,
         );
       }
-      for (final relation
-          in (data['taskTags'] as List? ?? const <dynamic>[])) {
+      for (final relation in (data['taskTags'] as List? ?? const <dynamic>[])) {
         await txn.insert('task_tag', relation as Map<String, dynamic>);
       }
       for (final session
@@ -103,10 +103,7 @@ class BackupService {
       }
       for (final segment
           in (data['focusRestSegments'] as List? ?? const <dynamic>[])) {
-        await txn.insert(
-          'focus_rest_segment',
-          segment as Map<String, dynamic>,
-        );
+        await txn.insert('focus_rest_segment', segment as Map<String, dynamic>);
       }
     });
 

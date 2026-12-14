@@ -42,17 +42,14 @@ class TaskDateQueryEngine {
           continue;
         }
         final state = task.status == 'done' ? 'done' : 'pending';
-        out.add(TaskOccurrence(
-          task: task,
-          day: anchor,
-          state: state,
-        ));
+        out.add(TaskOccurrence(task: task, day: anchor, state: state));
         continue;
       }
 
       if (rule.isPaused == 1) continue;
 
-      final anchor = _anchorOf(task) ??
+      final anchor =
+          _anchorOf(task) ??
           dateOnly(DateTime.fromMillisecondsSinceEpoch(rule.createdAt));
       final days = RecurrenceCalculator.occurrencesBetween(
         type: _typeOf(rule),
@@ -77,12 +74,14 @@ class TaskDateQueryEngine {
       final states = occMap[task.id!] ?? const <int, String>{};
       for (final day in days) {
         final dayKey = ymdKey(day);
-        out.add(TaskOccurrence(
-          task: _withOccurrenceSteps(task, dayKey, stepOcc),
-          day: day,
-          state: states[dayKey] ?? 'pending',
-          isRecurring: true,
-        ));
+        out.add(
+          TaskOccurrence(
+            task: _withOccurrenceSteps(task, dayKey, stepOcc),
+            day: day,
+            state: states[dayKey] ?? 'pending',
+            isRecurring: true,
+          ),
+        );
       }
     }
 

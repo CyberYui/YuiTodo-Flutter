@@ -212,8 +212,9 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
                   backgroundColor: Theme.of(context).colorScheme.error,
                   foregroundColor: Theme.of(context).colorScheme.onError,
                 ),
-                onPressed:
-                    hasSelection ? () => _confirmDeleteSelected(tasks) : null,
+                onPressed: hasSelection
+                    ? () => _confirmDeleteSelected(tasks)
+                    : null,
                 icon: const Icon(Icons.delete_forever),
                 label: Text('删除（${_selectedIds.length}）'),
               ),
@@ -359,8 +360,9 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
   }
 
   Future<void> _restoreSelected(List<Task> tasks) async {
-    final selected =
-        tasks.where((t) => _selectedIds.contains(t.id)).toList(growable: false);
+    final selected = tasks
+        .where((t) => _selectedIds.contains(t.id))
+        .toList(growable: false);
     if (selected.isEmpty) return;
     await ref.read(recycleBinProvider.notifier).restoreMany(selected);
     await _reloadTaskViews();
@@ -389,8 +391,9 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
   }
 
   void _confirmDeleteSelected(List<Task> tasks) {
-    final selected =
-        tasks.where((t) => _selectedIds.contains(t.id)).toList(growable: false);
+    final selected = tasks
+        .where((t) => _selectedIds.contains(t.id))
+        .toList(growable: false);
     if (selected.isEmpty) return;
     showDialog(
       context: context,

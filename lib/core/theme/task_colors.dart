@@ -22,7 +22,8 @@ class TaskColors {
   ];
 
   /// Get only the solid colors (excluding CUSTOM) for color pickers
-  static List<String> get solidColors => all.where((c) => c != '#CUSTOM').toList();
+  static List<String> get solidColors =>
+      all.where((c) => c != '#CUSTOM').toList();
 
   static Color colorFromHex(String hex) {
     if (hex == '#CUSTOM') return Colors.grey.withValues(alpha: 0.3);
@@ -33,7 +34,9 @@ class TaskColors {
   static bool isCustom(String hex) => hex == '#CUSTOM';
 
   static Color fromHex(String hex) {
-    if (hex.isEmpty || hex == '#CUSTOM') return Colors.grey.withValues(alpha: 0.3);
+    if (hex.isEmpty || hex == '#CUSTOM') {
+      return Colors.grey.withValues(alpha: 0.3);
+    }
     try {
       return Color(int.parse(hex.replaceFirst('#', '0xFF')));
     } catch (_) {

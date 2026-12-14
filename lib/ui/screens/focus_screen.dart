@@ -37,7 +37,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          if (!runtime.hasSession) _buildSetup(theme) else _buildActive(theme, runtime),
+          if (!runtime.hasSession)
+            _buildSetup(theme)
+          else
+            _buildActive(theme, runtime),
           const SizedBox(height: 28),
           _buildRecords(theme),
         ],
@@ -103,25 +106,23 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
 
   Widget _buildActive(ThemeData theme, FocusRuntime runtime) {
     final isTimer = runtime.mode == FocusMode.timer;
-    final displaySeconds =
-        isTimer ? runtime.remainingSeconds : runtime.elapsed.inSeconds;
+    final displaySeconds = isTimer
+        ? runtime.remainingSeconds
+        : runtime.elapsed.inSeconds;
     final label = runtime.isResting
         ? '休息中'
         : runtime.isFinished
-            ? '本次完成'
-            : runtime.isPaused
-                ? '已暂停'
-                : '专注中';
+        ? '本次完成'
+        : runtime.isPaused
+        ? '已暂停'
+        : '专注中';
 
     return Column(
       children: [
         if (runtime.focusName != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(
-              runtime.focusName!,
-              style: theme.textTheme.titleMedium,
-            ),
+            child: Text(runtime.focusName!, style: theme.textTheme.titleMedium),
           ),
         SizedBox(
           width: 220,
@@ -258,7 +259,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(
-                    s.mode == FocusMode.timer ? Icons.timer : Icons.hourglass_bottom,
+                    s.mode == FocusMode.timer
+                        ? Icons.timer
+                        : Icons.hourglass_bottom,
                   ),
                   title: Text(
                     '${date.month}/${date.day} ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}',
@@ -284,11 +287,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   Future<void> _pickTask() async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final occs = await ref.read(taskDateQueryEngineProvider).queryRange(
-          today,
-          today,
-          includeAllNonRecurring: true,
-        );
+    final occs = await ref
+        .read(taskDateQueryEngineProvider)
+        .queryRange(today, today, includeAllNonRecurring: true);
     if (!mounted) return;
     await showModalBottomSheet(
       context: context,
@@ -324,7 +325,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   }
 
   Future<void> _start() async {
-    await ref.read(focusProvider.notifier).start(
+    await ref
+        .read(focusProvider.notifier)
+        .start(
           mode: _mode,
           targetSeconds: _mode == FocusMode.timer ? _minutes * 60 : 0,
           taskId: _task?.id,

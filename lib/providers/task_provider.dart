@@ -6,11 +6,14 @@ import '../repositories/task_repository.dart';
 
 /// Recurrence rules provider
 final recurrenceProvider =
-    StateNotifierProvider<RecurrenceNotifier, AsyncValue<List<RecurrenceRule>>>((ref) {
-  return RecurrenceNotifier(ref.watch(taskRepositoryProvider));
-});
+    StateNotifierProvider<RecurrenceNotifier, AsyncValue<List<RecurrenceRule>>>(
+      (ref) {
+        return RecurrenceNotifier(ref.watch(taskRepositoryProvider));
+      },
+    );
 
-class RecurrenceNotifier extends StateNotifier<AsyncValue<List<RecurrenceRule>>> {
+class RecurrenceNotifier
+    extends StateNotifier<AsyncValue<List<RecurrenceRule>>> {
   final TaskRepository _repo;
 
   RecurrenceNotifier(this._repo) : super(const AsyncValue.loading()) {

@@ -10,8 +10,7 @@ final focusSessionsProvider = FutureProvider<List<FocusSession>>((ref) async {
   return ref.watch(taskRepositoryProvider).getFocusSessions();
 });
 
-final focusProvider =
-    StateNotifierProvider<FocusNotifier, FocusRuntime>((ref) {
+final focusProvider = StateNotifierProvider<FocusNotifier, FocusRuntime>((ref) {
   return FocusNotifier(ref.watch(taskRepositoryProvider));
 });
 
@@ -61,7 +60,9 @@ class FocusRuntime {
     final s = session;
     if (s == null) return Duration.zero;
     final end = paused && pausedAt != null ? pausedAt! : now;
-    final raw = end.difference(DateTime.fromMillisecondsSinceEpoch(s.startTime));
+    final raw = end.difference(
+      DateTime.fromMillisecondsSinceEpoch(s.startTime),
+    );
     final e = raw - pausedTotal;
     return e.isNegative ? Duration.zero : e;
   }
@@ -115,14 +116,17 @@ class FocusNotifier extends StateNotifier<FocusRuntime> {
   Future<void> _loadActive() async {
     final active = await _repo.getActiveFocusSession();
     if (active == null) return;
-    final age = DateTime.now()
-        .difference(DateTime.fromMillisecondsSinceEpoch(active.startTime));
+    final age = DateTime.now().difference(
+      DateTime.fromMillisecondsSinceEpoch(active.startTime),
+    );
     if (age.inHours >= 12) {
-      await _repo.updateFocusSession(active.copyWith(
-        status: FocusStatus.interrupted,
-        endTime: DateTime.now().millisecondsSinceEpoch,
-        actualDuration: age.inSeconds,
-      ));
+      await _repo.updateFocusSession(
+        active.copyWith(
+          status: FocusStatus.interrupted,
+          endTime: DateTime.now().millisecondsSinceEpoch,
+          actualDuration: age.inSeconds,
+        ),
+      );
       return;
     }
     _session = active;

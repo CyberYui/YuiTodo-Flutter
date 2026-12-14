@@ -37,19 +37,19 @@ void main() {
       day: DateTime(2026, 10, 20),
       isRecurring: true,
     );
-    final updated = applyOccurrenceState([first, second], 1, first.dayKey, 'done');
+    final updated = applyOccurrenceState(
+      [first, second],
+      1,
+      first.dayKey,
+      'done',
+    );
     expect(updated[0].state, 'done');
     expect(updated[0].task.status, 'pending');
     expect(updated[1].state, 'pending');
   });
 
   test('step state updates only the matching occurrence step', () {
-    final step = TaskStep(
-      id: 7,
-      taskId: 1,
-      title: 'sub',
-      status: 'pending',
-    );
+    final step = TaskStep(id: 7, taskId: 1, title: 'sub', status: 'pending');
     final occ = TaskOccurrence(
       task: task(steps: [step]),
       day: DateTime(2026, 10, 19),
@@ -59,9 +59,20 @@ void main() {
   });
 
   test('other tasks stay untouched', () {
-    final first = TaskOccurrence(task: task(id: 1), day: DateTime(2026, 10, 19));
-    final second = TaskOccurrence(task: task(id: 2), day: DateTime(2026, 10, 19));
-    final updated = applyOccurrenceState([first, second], 1, first.dayKey, 'done');
+    final first = TaskOccurrence(
+      task: task(id: 1),
+      day: DateTime(2026, 10, 19),
+    );
+    final second = TaskOccurrence(
+      task: task(id: 2),
+      day: DateTime(2026, 10, 19),
+    );
+    final updated = applyOccurrenceState(
+      [first, second],
+      1,
+      first.dayKey,
+      'done',
+    );
     expect(updated[1].state, 'pending');
   });
 }
