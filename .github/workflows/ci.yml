@@ -55,6 +55,27 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
+    - name: Restore release keystore
+      env:
+        KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      run: |
+        if [ -z "$KEYSTORE_BASE64" ]; then
+          echo "::error::ANDROID_KEYSTORE_BASE64 secret is not set"
+          exit 1
+        fi
+        mkdir -p "$RUNNER_TEMP/signing"
+        printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing/yuitodo-release.jks"
+        {
+          printf 'storeFile=%s\n' "$RUNNER_TEMP/signing/yuitodo-release.jks"
+          printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+          printf 'keyAlias=%s\n' "$KEY_ALIAS"
+          printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+        } > android/key.properties
+        chmod 600 android/key.properties
+
     - name: Get dependencies
       run: flutter pub get
 
