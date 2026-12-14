@@ -6,7 +6,7 @@ YuiTodo 应用图标生成脚本 v2（完整画框方案）
 
 用途
 ----
-把一张「带完整边框/画框」的方形源图（默认 /Users/yui/Downloads/new_icon.jpeg）
+把一张「带完整边框/画框」的方形源图（默认 ~/Downloads/new_icon.jpeg）
 处理成 Android 启动器图标。
 
 与 v1（gen_app_icon.py，透明抠图方案）的区别
@@ -28,8 +28,8 @@ Android 8.0+ 的自适应图标要求 <background> 背景层不透明，会把�
 
 使用
 ----
-    python3 tool/gen_app_icon_v2.py
-（依赖 Pillow：pip install Pillow）
+    python3 tool/gen_app_icon_v2.py --source /path/to/new_icon.jpeg
+（不传 --source 时默认使用 ~/Downloads/new_icon.jpeg；依赖 Pillow：pip install Pillow）
 
 生成后固定流程（务必先卸载再安装，否则启动器缓存旧图标）：
     cd ~/Documents/GitHub/YuiTodo && flutter build apk --release
@@ -37,6 +37,7 @@ Android 8.0+ 的自适应图标要求 <background> 背景层不透明，会把�
     adb install build/app/outputs/flutter-apk/app-release.apk
 """
 
+import argparse
 import os
 import shutil
 from PIL import Image
@@ -45,8 +46,8 @@ from PIL import Image
 # 配置区
 # ---------------------------------------------------------------------------
 
-# 源图路径（正方形，越大越好，建议 >= 512x512）
-SOURCE = "/Users/yui/Downloads/new_icon.jpeg"
+# 默认源图路径（可通过 --source 覆盖；正方形，越大越好，建议 >= 512x512）
+DEFAULT_SOURCE = os.path.expanduser("~/Downloads/new_icon.jpeg")
 
 # res 目录（脚本位于仓库 tool/ 下，向上两级到仓库根，再进 android/.../res）
 RES_DIR = os.path.join(
@@ -111,26 +112,42 @@ def apply_mask(img: Image.Image) -> Image.Image:
 
 
 def main() -> None:
-    src = Image.open(SOURCE).convert("RGBA")
+    parser = argparse.ArgumentParser(
+        description="生成 YuiTodo Android 启动器图标（完整画框方案）",
+    )
+    parser.add_argument(
+        "--source",
+        default=DEFAULT_SOURCE,
+        help="源图路径（默认 ~/Downloads/new_icon.jpeg）",
+    )
+    parser.add_argument(
+        "--res-dir",
+        default=RES_DIR,
+        help="Android res 目录（默认 android/app/src/main/res）",
+    )
+    args = parser.parse_args()
+    res_dir = args.res_dir
+
+    src = Image.open(args.source).convert("RGBA")
     src = trim_white_border(src, MARGIN_RATIO)
     src = center_square(src)
     src = apply_mask(src)
 
     # 1) 各密度普通 PNG 图标（实心画框，完整显示）
     for name, size in DENSITIES.items():
-        d = os.path.join(RES_DIR, f"mipmap-{name}")
+        d = os.path.join(res_dir, f"mipmap-{name}")
         os.makedirs(d, exist_ok=True)
         icon = src.resize((size, size), Image.LANCZOS)
         icon.save(os.path.join(d, "ic_launcher.png"))
         icon.save(os.path.join(d, "ic_launcher_round.png"))
 
     # 2) 删除自适应图标目录 —— 关键！否则系统优先用它，画框四角被裁掉
-    anydpi = os.path.join(RES_DIR, "mipmap-anydpi-v26")
+    anydpi = os.path.join(res_dir, "mipmap-anydpi-v26")
     if os.path.exists(anydpi):
         shutil.rmtree(anydpi)
         print("已删除 mipmap-anydpi-v26/（改用实心画框 PNG）")
 
-    print("图标已生成到:", RES_DIR)
+    print("图标已生成到:", res_dir)
     print("提醒：必须 adb uninstall 再 install，否则启动器显示缓存的旧图标。")
 
 
