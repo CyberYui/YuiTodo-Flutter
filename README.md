@@ -248,9 +248,21 @@ flutter build apk --release
 
 | 分支 | 内容 | 版本 |
 |------|------|------|
-| `main` | 唯一主分支，开源版 | `4.9.5` |
+| `main` | 主分支（受保护），仅通过 PR 合并 | `4.9.5` |
 
-项目为单分支模式，所有开发均在 `main` 上进行。
+`main` 已启用分支保护：所有改动需从最新 `main` 新建分支并开 PR，待 `test` / `build` 全部通过后合并（普通 merge commit），不能直接推送 `main`。
+
+```bash
+git fetch origin && git switch -c <分支名> origin/main
+# 改动后本地校验
+flutter analyze && flutter test
+dart format --output=none --set-exit-if-changed lib test
+git push -u origin <分支名>
+gh pr create --base main --head <分支名> --title "..." --body "..."
+# CI 通过后合并
+gh pr merge <编号> --merge
+git switch main && git pull --ff-only origin main
+```
 
 ### 开放接口与数据
 
