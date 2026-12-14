@@ -63,14 +63,35 @@ shasum -a 256 build/app/outputs/flutter-apk/app-release.apk
 - **换签名提示**：v4.9.4 及之前是 debug 签名；换成正式签名后，已安装旧版无法覆盖升级，
   需先备份数据并卸载重装（是否这样做由项目维护者确认）。
 
-## 5. 提交、标签与推送
+## 5. 提交、PR 合并、标签与推送
 
-- [ ] 提交版本号与 README 改动并推送 `main`。
-- [ ] 打 tag 并推送：
+> `main` 已启用分支保护：不能直接推送，必须走 PR，且 `test` + `build` 全绿、分支更新到 `main` 最新后才能合并（普通 merge commit）。
+
+- [ ] 从最新 `main` 新建分支，提交版本号与 README 改动并推送分支：
+
+```bash
+git fetch origin && git switch -c release/vX.Y.Z origin/main
+# 本地校验通过后
+git push -u origin release/vX.Y.Z
+```
+
+- [ ] 开 PR（base `main`）：
+
+```bash
+gh pr create --base main --head release/vX.Y.Z --title "..." --body "..."
+```
+
+- [ ] 等 PR 的 CI `test` + `build` 全部通过；确认分支已更新到 `main` 最新（strict）；然后合并（普通 merge commit，不要 squash）：
+
+```bash
+gh pr merge <编号> --merge
+```
+
+- [ ] 回到 `main` 并同步：`git switch main && git pull --ff-only origin main`
+- [ ] 在合并后的 `main` 提交上打 tag 并推送：
 
 ```bash
 git tag -a vX.Y.Z -m "YuiTodo vX.Y.Z"
-git push origin main
 git push origin vX.Y.Z
 ```
 
@@ -78,7 +99,7 @@ git push origin vX.Y.Z
 
 ## 6. CI 与 GitHub Release
 
-- [ ] 等到该提交的 **CI/CD 两个 job 都变绿**（`test` + `build`）。
+- [ ] PR 的 **CI `test` + `build` 全部变绿**（分支保护已强制）；合并后 `main` 的 CI 也应全绿。
 - [ ] 下载 CI 的 `app-release` artifact 或使用本机构建产物，核对其 SHA-256 与签名。
 - [ ] 记录发布来源：CI run 链接 / run id、artifact 名称与 SHA-256（与 GitHub 资产 digest 及本地复算一致）。CI artifact 保留 **30 天**，长期追溯以 Release 资产 digest 与本地归档哈希为准。
 - [ ] 创建 Release（Latest），上传 `YuiTodo-vX.Y.Z.apk`（优先使用已核验的 CI artifact）。
