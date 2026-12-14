@@ -7,7 +7,7 @@
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Version](https://img.shields.io/badge/Version-4.9.4-02569B?logo=flutter&logoColor=white)
+![Version](https://img.shields.io/badge/Version-4.9.5-02569B?logo=flutter&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 [![CI](https://github.com/CyberYui/YuiTodo-Flutter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CyberYui/YuiTodo-Flutter/actions/workflows/ci.yml)
 
@@ -47,13 +47,13 @@ YuiTodo 诞生于对现有任务管理工具的不满：要么功能过于复杂
 ## 🆕 版本变化
 
 <details>
-<summary><b>v4.9.4（当前版本）</b> — 点击展开</summary>
+<summary><b>v4.9.5（当前版本）</b> — 点击展开</summary>
 
-- **统计页取数统一**：修复各图表口径不一致的问题。
-  - 月度贡献图、连续打卡改用**实际完成日期**，不再使用任务模板的最后编辑时间（此前完成记录会错位堆叠甚至丢失）。
-  - 星期分布改为**只统计已完成**，与月度贡献图同源。
-  - 新增**子任务贡献图**，任务与子任务的完成分开统计、并列展示。
-- 修复：子任务完成此前未被计入任何分布图的问题。
+- **构建与 CI 修复**：升级 AGP 9.2.0 / Gradle 9.5.0，修复 CI 的 build job；CI 固定 Flutter 3.47.2 与 action commit SHA；`dart format` 改为真实拦截。
+- **正式发布签名**：release 改用独立 release keystore 签名（不再使用 debug 签名）；README 注明自签名、不上架。
+  - 注意：v4.9.4 及以前为 debug 签名，升级本版需先备份数据并卸载重装。
+- **APK 体积优化**：开启 R8 / 资源压缩；release 仅打包 arm64-v8a + armeabi-v7a（debug 仍含 x86_64）；APK 100.9MB → 79.0MB（约 -21.7%）。
+- **文档**：README 的 Build 徽章改为 GitHub Actions 真实状态徽章；新增发布清单 `docs/release-checklist.md`。
 
 </details>
 
@@ -134,14 +134,14 @@ YuiTodo 诞生于对现有任务管理工具的不满：要么功能过于复杂
 ### 安装方法
 
 1. 前往 [Releases](https://github.com/CyberYui/YuiTodo-Flutter/releases) 页面
-2. 下载最新版本的 `YuiTodo-vX.X.X.apk`（当前为 `YuiTodo-v4.9.4.apk`）
+2. 下载最新版本的 `YuiTodo-vX.X.X.apk`（当前为 `YuiTodo-v4.9.5.apk`）
 3. 在 Android 设备上安装
 4. 允许"未知来源"安装权限
 
 > **签名说明**：本项目发布包为**自签名**（不上架 Google Play），签名密钥不随仓库分发。更换签名后，此前已安装的版本无法直接覆盖升级。
 
 > **字体说明**
-> 内置思源黑体 / 得意黑 / 霞鹜文楷 / IBM Plex（SIL OFL 1.1），可在设置中切换。当前版本 **v4.9.4**。
+> 内置思源黑体 / 得意黑 / 霞鹜文楷 / IBM Plex（SIL OFL 1.1），可在设置中切换。当前版本 **v4.9.5**。
 
 ### 快速开始
 
@@ -248,7 +248,7 @@ flutter build apk --release
 
 | 分支 | 内容 | 版本 |
 |------|------|------|
-| `main` | 唯一主分支，开源版 | `4.9.4` |
+| `main` | 唯一主分支，开源版 | `4.9.5` |
 
 项目为单分支模式，所有开发均在 `main` 上进行。
 

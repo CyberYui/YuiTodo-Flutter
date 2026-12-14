@@ -30,7 +30,7 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
-        versionName = "4.9.4"
+        versionName = "4.9.5"
         multiDexEnabled = true
     }
 
