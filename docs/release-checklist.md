@@ -14,6 +14,7 @@
 - [ ] `pubspec.yaml`：`version: X.Y.Z+N`（`N` 为递增的 versionCode）。
 - [ ] `android/app/build.gradle.kts`：`versionName = "X.Y.Z"`（`versionCode` 自动取 `flutter.versionCode`）。
 - [ ] 两处必须一致；不一致时以 `aapt2 dump badging` 的结果为准复查。
+- [ ] 确认 `android/local.properties` 里的 `flutter.versionName` / `flutter.versionCode` 已刷新为新值（`flutter build` / `flutter pub get` 会自动更新；若直接跑 `./gradlew` 则不会，需手动核对）。
 
 ## 2. README 同步
 
@@ -79,7 +80,8 @@ git push origin vX.Y.Z
 
 - [ ] 等到该提交的 **CI/CD 两个 job 都变绿**（`test` + `build`）。
 - [ ] 下载 CI 的 `app-release` artifact 或使用本机构建产物，核对其 SHA-256 与签名。
-- [ ] 创建 Release（Latest），上传 `YuiTodo-vX.Y.Z.apk`。
+- [ ] 记录发布来源：CI run 链接 / run id、artifact 名称与 SHA-256（与 GitHub 资产 digest 及本地复算一致）。CI artifact 保留 **30 天**，长期追溯以 Release 资产 digest 与本地归档哈希为准。
+- [ ] 创建 Release（Latest），上传 `YuiTodo-vX.Y.Z.apk`（优先使用已核验的 CI artifact）。
 - [ ] 写发布说明（`docs/release-notes-vX.Y.Z.md`，仅本地）。
 
 ## 7. 归档与清理
