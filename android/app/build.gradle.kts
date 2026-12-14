@@ -51,6 +51,14 @@ android {
             // key.properties the release APK is left unsigned instead of
             // silently falling back to the debug key.
             signingConfig = signingConfigs.findByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // Phones ship arm64/armv7; x86_64 is emulator-only and adds ~21 MB.
+            // Debug builds keep all ABIs so emulators still work.
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
+            }
             // Keep Gson + flutter_local_notifications intact; without these
             // rules zonedSchedule throws "Missing type parameter" in release.
             proguardFiles(
