@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -55,6 +56,10 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
+    - name: Setup Gradle
+      # v5.0.2 - caches Gradle User Home; read-only on PRs, written on main
+      uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+
     - name: Restore release keystore
       env:
         KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -80,7 +85,24 @@ jobs:
       run: flutter pub get
 
     - name: Build APK
-      run: flutter build apk --release
+      run: |
+        # Gradle/Maven Central occasionally returns transient 429s on shared
+        # runners. Retry with backoff; a real build failure still fails the job.
+        for attempt in 1 2 3 4; do
+          echo "::group::Build attempt ${attempt}/4"
+          if flutter build apk --release; then
+            echo "::endgroup::"
+            exit 0
+          fi
+          echo "::endgroup::"
+          if [ "${attempt}" -lt 4 ]; then
+            delay=$((attempt * 20))
+            echo "Build attempt ${attempt} failed (e.g. transient Maven 429); retrying in ${delay}s..."
+            sleep "${delay}"
+          fi
+        done
+        echo "::error::Build failed after 4 attempts"
+        exit 1
 
     - name: Upload APK
       # v4.6.2
